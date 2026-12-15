@@ -26,7 +26,8 @@ const ERAS={
 };
 const [stations,routes]=await Promise.all([fetch('data/stations.json?v=8').then(r=>{if(!r.ok)throw Error('station data');return r.json()}),fetch('data/routes.geojson').then(r=>{if(!r.ok)throw Error('route data');return r.json()})]).catch(e=>{document.getElementById("map-error").hidden=false;document.getElementById("map-error").textContent="Historical data could not load. Refresh the page to try again.";throw e});
 let current="all",selected=stations.find(s=>s.id==="royal"),modelsOn=true,tilted=false,showClosed=true,selectedRoutes=new Set(Object.keys(ROUTES)),map=null, mapReady=false, modelScene=null,modelGroups={}, train=null,journeyPlaying=false,journeyAnimation=0,markerMap={},routeSourcesReady=false;
-const historicMaps=await fetch('data/historical/manifest.json?v=8').then(r=>r.ok?r.json():null).then(doc=>Array.isArray(doc?.overlays)?doc.overlays.filter(o=>o.id&&o.bounds&&(o.file||Array.isArray(o.sheets)&&o.sheets.some(s=>s.file&&s.bounds))):[]).catch(()=>[]);
+const historicMaps=await fetch('data/historical/manifest.json?v=9').then(r=>r.ok?r.json():null).then(doc=>Array.isArray(doc?.overlays)?doc.overlays.filter(o=>o.id&&o.bounds&&(o.file||Array.isArray(o.sheets)&&o.sheets.some(s=>s.file&&s.bounds))):[]).catch(()=>[]);
+let preferScanOnly=true;
 let displayedBasemapId=null, archiveOnly=false, modelLayerFailed=false;
 let centerSheetKey;
 const loadedArchiveLayers=new Map();
@@ -44,21 +45,27 @@ const basemapBadge=o=>o.badge||(o.id==="os-gosport-harbour-victorian"?"c.1881 OS
 function initBasemap(){
  if(!historicMaps.length)return;
  const select=$("#basemap-select");
- for(const overlay of [...historicMaps].reverse()){
-  const option=document.createElement("option");option.value=overlay.id;option.textContent=overlay.title;select.append(option);
+ const periods=[
+  ["os-victorian-peninsula","Victorian"],
+  ["os-portsmouth-southampton-1919","1919 OS"],
+  ["os-sheet-141-1936","1936 OS"],
+  ["os-solent-1945","1945 OS"]
+ ];
+ for(const [id,label] of periods){
+  if(historicMaps.some(o=>o.id===id))select.add(new Option(label,id));
  }
  const initial=new URLSearchParams(location.search).get("archive");
- if(historicMaps.some(o=>o.id===initial))select.value=initial;
+ const legacy=historicMaps.find(o=>o.id===initial);
+ if(legacy)select.value=periods.some(([id])=>id===initial)?initial:"os-victorian-peninsula";
  $("#archive-compat").onclick=()=>{
   const u=new URL(location.href);u.searchParams.set("lite","1");u.searchParams.set("archive",select.value);location.href=u.href;
  };
  $("#basemap-panel").hidden=false;
  select.addEventListener("change",()=>{
   $("#archive-map-error").hidden=true;
-  if(!selectedBasemap()){if(archiveOnly)setArchiveOnly(false);else applyBasemap();return;}
-  setArchiveOnly(true);focusArchive(false);
+  setArchiveOnly(!!selectedBasemap()&&preferScanOnly);
  });
- $("#archive-only").addEventListener("click",()=>setArchiveOnly(!archiveOnly));
+ $("#archive-only").addEventListener("click",()=>{preferScanOnly=!archiveOnly;setArchiveOnly(preferScanOnly)});
  $("#basemap-go").addEventListener("click",()=>focusArchive(true));
 }
 function focusArchive(scroll=false){

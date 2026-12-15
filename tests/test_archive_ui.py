@@ -49,8 +49,15 @@ class ArchiveUI(unittest.TestCase):
             if not compact:
                 page.wait_for_function("testMap.getLayer('historic-lines')", timeout=45000)
             selector = page.locator("#basemap-select")
+            self.assertEqual(selector.locator("option").all_text_contents(),
+                             ["Modern", "Victorian", "1919 OS", "1936 OS", "1945 OS"])
+            camera = "() => [testMap.getCenter().lng,testMap.getCenter().lat,testMap.getZoom(),testMap.getPitch?.(),testMap.getBearing?.()]"
+            if not compact:
+                page.evaluate("testMap.jumpTo({center:[-1.16,50.81],zoom:14,pitch:35,bearing:21})")
+            before = page.evaluate(camera)
             modern = selector.input_value()
             selector.select_option("os-sheet-141-1936")
+            self.assertEqual(page.evaluate(camera), before)
             expect(page.locator("#center-sheet")).to_contain_text("16.8 m")
             expect(page.locator("#basemap-source")).to_contain_text("Western and northern")
             if compact:
@@ -61,7 +68,13 @@ class ArchiveUI(unittest.TestCase):
             else:
                 page.wait_for_function("testMap.getSource('archive-image-os-sheet-141-1936-0')?.image?.width === 3061")
                 self.assertEqual(page.evaluate("testMap.getLayoutProperty('modern','visibility')"), "none")
-            selector.select_option("os-victorian-peninsula")
+            page.locator("#archive-only").click()
+            for period in ["os-portsmouth-southampton-1919", "os-solent-1945", modern, "os-victorian-peninsula"]:
+                selector.select_option(period)
+                self.assertEqual(page.evaluate(camera), before)
+            expect(page.locator("#archive-only")).to_have_text("Show Scan Only")
+            page.locator("#archive-only").click()
+            page.locator("#basemap-go").click()
             key = page.locator("#center-sheet")
             expect(key).to_contain_text("six-inch", ignore_case=True)
             page.locator("#station-picker").get_by_role("button", name="Fort Brockhurst", exact=True).click()
