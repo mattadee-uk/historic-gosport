@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172d30">
+<title>Gosport Through Time</title>
+<meta name="description" content="Explore the historic Gosport peninsula through original map scans and evidence-based 3D station reconstructions.">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 5v38M34 5v38M8 12h32M8 24h32M8 36h32" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 4v40" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4"/></svg></span><div><div class="eyebrow">A LOCAL HISTORY ATLAS</div><h1>Gosport <em>Through Time</em></h1></div></div>
+  <button id="about" class="header-button">Sources &amp; method</button>
+</header>
+<main class="atlas">
+<section class="map-area" aria-label="Interactive historical railway map">
+  <div id="map" role="region" aria-label="Interactive map of Gosport"></div>
+  <div class="map-overlay top">
+    <div class="map-topline"><span class="badge" id="basemap-badge">MODERN BASEMAP</span><span class="badge historical">HISTORICAL ALIGNMENTS</span></div>
+    <div class="map-title" id="map-title">The railway peninsula</div>
+    <div class="map-subtitle" id="map-subtitle">Explore the lines as they ran, over the streets of today.</div>
+  </div>
+  <div id="journey-status" hidden></div><div id="map-error" hidden>Map tiles are unavailable. Historic tracks and station models can still be explored using the map controls.</div>
+  <div class="map-actions"><button id="reset-map" type="button">Whole network</button><button id="tilt-map" type="button" aria-pressed="false">3D view</button><button id="models-toggle" type="button" aria-pressed="true">Models on</button><button id="journey" type="button" aria-pressed="false">Royal journey</button></div>
+  <section id="ferry-controls" aria-label="Stokes Bay ferry playback" hidden>
+    <div class="ferry-heading"><strong>Stokes Bay to Ryde</strong><button id="ferry-reset" type="button">Close</button></div>
+    <div class="ferry-transport"><button id="ferry-play" type="button">Play</button><button id="ferry-step" type="button">Step</button><label for="ferry-scrub" class="visually-hidden">Ferry departure progress</label><input id="ferry-scrub" type="range" min="0" max="31" step=".1" value="0"></div>
+    <p id="ferry-status" role="status">Illustrative departure. Not a recorded sailing.</p>
+  </section>
+  <div class="legend" aria-label="Route legend">
+    <div class="legend-heading">Railway routes <span>Click to toggle</span></div>
+    <div id="route-filters"></div>
+    <label class="legend-note"><span class="dashes"></span> Approximate position</label>
+  </div>
+  <div class="map-caption" id="map-caption">Click a station to explore its 3D reconstruction. Zoom or tilt the map for a close-up.</div>
+</section>
+<aside class="sidebar">
+  <div class="era-panel">
+    <div class="eyebrow">EXPLORING IN TIME</div>
+    <div class="era-title" id="era-title">All historical routes</div>
+    <div class="period-controls" role="group" aria-label="Select railway era">
+      <button data-era="all" class="chosen" aria-pressed="true">All</button><button data-era="1898" aria-pressed="false">1898</button><button data-era="1910" aria-pressed="false">1910</button><button data-era="1932" aria-pressed="false">1932</button><button data-era="1952" aria-pressed="false">1952</button><button data-era="1968" aria-pressed="false">1968</button>
+    </div>
+    <p id="era-description">The complete network at different moments in its history. The buildings are historical reconstructions, not present-day structures.</p>
+    <label class="inline-toggle"><input type="checkbox" id="closed-toggle" checked> Show former/inactive lines in selected era</label>
+    <div class="basemap-panel" id="basemap-panel" hidden>
+      <label for="basemap-select" class="eyebrow">BASE MAP</label>
+      <select id="basemap-select" aria-describedby="basemap-note"><option value="modern">Modern streets</option></select>
+      <div id="basemap-details" hidden>
+        <p id="basemap-source"></p>
+        <p id="basemap-resolution" class="basemap-resolution" hidden></p>
+        <p id="archive-map-error" role="status" hidden></p>
+        <div class="archive-actions"><button type="button" id="basemap-go">Go to map coverage</button><button type="button" id="archive-only" aria-pressed="false">Show Scan Only</button><button type="button" id="archive-compat" hidden>Use Compatibility Map</button></div>
+      </div>
+      <p id="basemap-note">Independent of railway era. Historical maps replace modern streets. Blank areas mean no scan coverage.</p>
+    </div>
+  </div>
+  <div class="explore-header"><div class="eyebrow">EXPLORE THE STATIONS</div><span id="station-count"></span></div>
+  <nav id="station-picker" aria-label="Historic stations"></nav>
+  <article id="detail" aria-live="polite">
+    <div class="detail-heading"><span id="detail-line" class="route-chip"></span><h2 id="detail-name">Royal Victoria station</h2><p class="detail-where" id="detail-where"></p><p class="detail-period" id="detail-period"></p></div>
+    <div class="model-wrap"><canvas id="model-canvas" aria-label="Interactive 3D model of selected station"></canvas><div id="model-fallback" hidden>3D model rendering is unavailable on this device.</div><div class="model-label">INTERPRETIVE 3D MODEL</div><div class="model-controls"><button id="expand-model" title="Open a larger 3D model">Expand</button><button id="rotate-model" title="Spin model" aria-pressed="false">Rotate</button><button id="model-focus" aria-pressed="false" title="Look more closely at the station building" hidden>Building Detail</button><button id="model-reset">Reset</button><button id="zoom-model-in" aria-label="Enlarge model">+</button><button id="zoom-model-out" aria-label="Shrink model">−</button></div><div class="model-hint">Drag to rotate · scroll to zoom</div></div>
+    <p id="detail-description" class="detail-copy"></p>
+    <button id="ferry-open" type="button" hidden>Explore the ferry departure</button>
+    <div class="evidence"><span id="detail-confidence" class="confidence"></span><p id="detail-evidence"></p></div>
+    <div id="detail-photos"></div>
+    <details open id="detail-source"><summary>Historical sources</summary><ul id="sources-list"></ul></details>
+    <div class="station-nav"><button id="prev-site">Previous station</button><button id="next-site">Next station</button></div>
+  </article>
+</aside>
+</main>
+<dialog id="model-dialog"><div class="modal-head"><div><div class="eyebrow">3D STATION GALLERY</div><h2 id="expanded-model-title">Station model</h2></div><button id="close-model" aria-label="Close expanded model">×</button></div><div class="expanded-model-content"></div><div class="expanded-caption">Interpretive reconstruction · drag to orbit, use the zoom buttons to explore the geometry.</div></dialog>
+<dialog id="method-dialog"><div class="modal-head"><div><div class="eyebrow">A NOTE ON RECONSTRUCTION</div><h2>How this map was made</h2></div><button id="close-about" aria-label="Close methodology">×</button></div>
+<div class="method-body">
+<p>This atlas overlays historical railway alignments on modern streets or original historical map scans. It is a reconstruction, not a single original map from a specific year. The era controls focus on recorded service periods, and may not reflect track lifting or freight reuse on every individual siding.</p>
+<h3>Railway geography</h3><p>Routes use <a href="https://sleeperways.co.uk/about/" target="_blank" rel="noreferrer">Sleeperways' historic railway dataset</a> and OpenStreetMap's historical “Queen's Railway” ways, traced from older OS mapping and aerial imagery. The triangular Stokes Bay junction remains visible. The Royal Clarence Yard industrial sidings are shown as later naval infrastructure, not all necessarily contemporary with Victoria.</p><p>Dotted lines are estimated: the missing offshore pier section and the royal landing-stage access. Station markers may be offset from individual platforms to mark a building rather than a track. Locations are for historical interpretation, not navigation or access permission.</p>
+<h3>Historical maps</h3><p>The base map selector replaces modern streets with the selected original scan and automatically moves into its recorded coverage. Historic map mode starts with railway reconstructions hidden; choose Show Railway Reconstructions to restore them. Uncovered areas are blank, never modern filler. The 1919 and 1945 one-inch editions cover the same full peninsula as the Victorian overview. The optional 1892–1914 25-inch National Library of Scotland map shows surveyed local street details but contains source and download gaps around Rowner, Daedalus and western Bridgemary. Reproduced with the permission of the National Library of Scotland, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.</p><p>The Victorian peninsula layer joins four public-domain six-inch sheets (074, 075, 082 and 083; catalogue dates 1866–1889), covering Lee-on-the-Solent to Gosport and Gilkicker. At close zoom, available 25-inch sheets show finer original details in Elson, Brockhurst, the northern waterfront, Alverstoke, Haslar and Stokes Bay. These are separate survey sheets, not a record of a single day or year. Regional alignment is approximate (five withheld checks, 31 m RMS); individual detailed sheets have their own independent checks and may not agree exactly at joins. Where a 25-inch scan is not available, the original six-inch mapping remains visible. The source sheet menu links the original items. No roads or buildings have been generated, traced or invented for these maps.</p><p>The c.1881 harbour detail is an earlier, public-domain 1:2,500 County Series sheet covering the southern Gosport waterfront, Haslar and Old Portsmouth. Five extant landmarks were used to fit it. Four independent Portsmouth-side checks give about 9 metres RMS alignment error; the sheet does not include the old rail terminus or Royal Victoria railway pier. <a href="https://commons.wikimedia.org/wiki/File:Map_of_Portsmouth_and_its_Environs_OS_Map_name_083-11,_Ordnance_Survey,_1867-1881.png" target="_blank" rel="noreferrer">Original Victorian sheet</a>.</p><p>The optional 1945 Ordnance Survey sheet is a public-domain scan georeferenced using nine printed British National Grid intersections. Six independent checks had a 6.2 m alignment RMSE; that measures registration to the printed grid, not the surveyed location of individual features. The original 1:63,360 map is suitable for regional context, not individual properties. Enlargement and sharpening cannot recover streets or buildings missing from the original printed sheet. The Show Scan Only control hides the reconstructed railway lines, labels and models so you can examine the unaltered cartographic content without overlays. <a href="https://commons.wikimedia.org/wiki/File:Ordnance_Survey_One-Inch_Sheet_180_The_Solent,_Published_1945.jpg" target="_blank" rel="noreferrer">Original 1945 edition</a>. The basemap and railway era are independent.</p><h3>Building models</h3><p>Six major stations/termini and the royal landing stage are custom 3D models informed by historical drawings, surviving structures, and archived photography. Small halts are simple platform illustrations. The models use approximate dimensions, reconstructed roofs, period materials and interpreted detail (including illustrative surface texture and weathering), rather than surveyed geometry or photogrammetry. They are set into today's geography without removing later buildings.</p>
+<h3>Further reading</h3><ul><li><a href="https://grsupdate40.blogspot.com/2016/07/therailways-of-gosport-thedecision-to.html" target="_blank" rel="noreferrer">Gosport Railway Society — railway history</a></li><li><a href="https://www.starzina.com/Starzina%20Z%20Railways%20Fareham%20and%20Gosport.htm" target="_blank" rel="noreferrer">Historic 1894 maps and station photographs</a></li><li><a href="https://docs.planning.org.uk/20210728/114/QW8BU5HOM8V00/0pylwnpunpd12rdq.pdf#page=5" target="_blank" rel="noreferrer">1887 and 1934 Royal Clarence Yard plans</a></li><li><a href="https://www.oldmapsonline.org/en/gosport" target="_blank" rel="noreferrer">OldMapsOnline — historic OS maps</a></li><li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">Map &amp; rail geometry © OpenStreetMap contributors (ODbL)</a> · <a href="data/routes.geojson" download>Download historic route data</a></li></ul>
+</div></dialog>
+<script src="vendor/maplibre-gl.js"></script><script src="vendor/leaflet.js"></script><script src="vendor/three.min.js"></script><script src="software-renderer.js"></script><script src="fallback-map.js?v=7"></script><script src="flagship-models.js"></script><script src="brockhurst-model.js"></script><script src="steamers.js"></script><script src="ferry-motion.js"></script><script src="seaside-models.js"></script><script src="models.js"></script><script src="app.js?v=7"></script>
+</body></html>

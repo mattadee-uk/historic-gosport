@@ -1,0 +1,706 @@
+{
+  "schemaVersion": 1,
+  "overlays": [
+    {
+      "id": "os-solent-1945",
+      "file": "os-solent-1945-peninsula-hd.jpg",
+      "title": "The Solent in the 1945 OS edition",
+      "edition": "Ordnance Survey One-Inch New Popular Edition, sheet 180, published 1945",
+      "source": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_One-Inch_Sheet_180_The_Solent,_Published_1945.jpg",
+      "credit": "Ordnance Survey, sheet 180, published 1945. Public-domain scan via Wikimedia Commons.",
+      "license": "Public domain",
+      "scale": "1:63,360",
+      "bounds": [
+        [
+          50.77,
+          -1.225
+        ],
+        [
+          50.839,
+          -1.078
+        ]
+      ],
+      "projection": "EPSG:3857",
+      "confidence": "Regional context only; does not establish individual property outlines or exact track positions.",
+      "coverage": "Continuous original sheet coverage across the Gosport peninsula from Lee-on-the-Solent to Alverstoke, Stokes Bay and Gilkicker and across Portsmouth Harbour. The edition year is not the date of every survey observation.",
+      "georeferencing": {
+        "method": "Original verified affine fit of nine printed British National Grid intersections in EPSG:27700, controls scaled to full-resolution crop, then cubic resampling to Web Mercator with GDAL.",
+        "checkPoints": 6,
+        "checkPointRmseM": 6.2,
+        "checkPointMaxM": 8.3,
+        "note": "Residuals measure alignment to the printed grid, not the positional accuracy of surveyed features."
+      },
+      "raster": {
+        "width": 2748,
+        "height": 2044,
+        "sourceProcessing": "Reprojected directly from the full-resolution original scan; mild non-generative unsharp mask, no added detail.",
+        "format": "JPEG"
+      },
+      "resolutionNote": "Sharpened directly from the original 1945 scan, now covering Gilkicker Point as well. 1:63,360 scale limits street-level detail; no new roads or buildings were generated."
+    },
+    {
+      "id": "os-gosport-harbour-victorian",
+      "file": "os-gosport-harbour-victorian.jpg",
+      "title": "Victorian harbour, c.1881 OS sheet",
+      "edition": "Ordnance Survey County Series, first edition, Hampshire LXXXIII.11. Commons dates the series 1867–1881; a separate local research copy identifies this sheet as 1881.",
+      "source": "https://commons.wikimedia.org/wiki/File:Map_of_Portsmouth_and_its_Environs_OS_Map_name_083-11,_Ordnance_Survey,_1867-1881.png",
+      "editionReference": "https://www.dominicfontana.co.uk/dominic/oldportsmouth/",
+      "credit": "Ordnance Survey, Hampshire sheet LXXXIII.11, c.1881. Public-domain reproduction via British History Online and Wikimedia Commons. Reference control coordinates © OpenStreetMap contributors.",
+      "license": "Public domain",
+      "scale": "1:2,500",
+      "bounds": [
+        [
+          50.7812,
+          -1.13018
+        ],
+        [
+          50.7955,
+          -1.09615
+        ]
+      ],
+      "projection": "EPSG:3857",
+      "confidence": "Detailed local historical context. Approximate registration; do not use for legal boundaries or precise building placement.",
+      "coverage": "The southern Gosport waterfront, Haslar Hospital and Old Portsmouth. The original Gosport terminus, Royal Victoria railway pier and Brockhurst lie outside this sheet. The Steam Packet Pier labelled here is not the Royal Victoria railway pier.",
+      "georeferencing": {
+        "method": "Five manually matched extant churches and street junctions compared against OpenStreetMap vectors, first-order affine registration then cubic resampling to Web Mercator. Coordinates of historical church centres and street centreline intersections are visual picks.",
+        "controlPoints": [
+          "Holy Trinity Church centre, Gosport",
+          "St Luke's Church centre, Haslar",
+          "Broad and East Streets, Portsmouth",
+          "Oyster and St Thomas's Streets, Portsmouth",
+          "St Thomas's and Lombard Streets, Portsmouth"
+        ],
+        "checkPoints": 4,
+        "checkPointRmseM": 9.0,
+        "checkPointMaxM": 14.2,
+        "checkPointDistancesM": {
+          "Royal Garrison Church": 2.8,
+          "Oyster and High Streets": 9.2,
+          "Penny Street and Pembroke Road": 5.2,
+          "High Street and Peacock Lane": 14.2
+        },
+        "controlReference": "https://www.openstreetmap.org/copyright",
+        "note": "The four withheld landmarks are all on the Portsmouth side. Gosport church matches are fit controls, not independent local checks. The residual includes digitising and street-centre matching error and does not establish building-level accuracy."
+      }
+    },
+    {
+      "id": "os-alverstoke-victorian",
+      "file": "os-alverstoke-victorian.jpg",
+      "title": "Victorian Alverstoke, 1867–1881",
+      "edition": "Ordnance Survey County Series, first edition, Hampshire LXXXIII.10. Catalogue date range 1867–1881; exact survey/printing date unverified.",
+      "source": "https://commons.wikimedia.org/wiki/File:Map_of_Portsmouth_and_its_Environs_OS_Map_name_083-10,_Ordnance_Survey,_1867-1881.png",
+      "credit": "Ordnance Survey, Hampshire sheet LXXXIII.10. Public-domain reproduction via British History Online and Wikimedia Commons. Reference control coordinates © OpenStreetMap contributors.",
+      "license": "Public domain",
+      "scale": "1:2,500",
+      "bounds": [
+        [
+          50.7815,
+          -1.151
+        ],
+        [
+          50.7953,
+          -1.1304
+        ]
+      ],
+      "projection": "EPSG:3857",
+      "confidence": "Street and railway context only. Registration is approximate; do not use for precise platform or property locations.",
+      "coverage": "Alverstoke, Bury Cross, Gosport Road Station and the Stokes Bay branch across Stoke Lake. The Stokes Bay pier terminus is south of this sheet. Crop excludes the western portion without reliable control.",
+      "georeferencing": {
+        "method": "First-order affine fit of five manually matched modern street junctions and church location in WGS84, cubic resampling to Web Mercator. Set to an approximate registration because of historical survey, digitising and street-centre matching error.",
+        "controlPoints": [
+          "Anns Hill Road / Bury Road / Privett Road",
+          "Bury Road / Gordon Road",
+          "Clayhall Road / Haslar Road",
+          "Anglesey Road / Clayhall Road",
+          "St Mary's Church footprint centre"
+        ],
+        "checkPoints": 5,
+        "checkPointRmseM": 14.5,
+        "checkPointMaxM": 21.0,
+        "checkPointDistancesM": {
+          "Clayhall Road / St Mark's Road": 8.5,
+          "Bury Hall Lane / The Avenue": 13.4,
+          "Christ Church footprint centre": 21.0,
+          "Green Road / Little Lane": 12.9,
+          "Anglesey Road / Green Road": 14.1
+        },
+        "note": "Christ Church underwent subsequent extensions, so the centre comparison includes footprint change. Junction checks range from 8.5 to 14.1 m; map position is not survey quality.",
+        "controlReference": "https://www.openstreetmap.org/copyright"
+      }
+    },
+    {
+      "id": "os-elson-victorian",
+      "file": "os-elson-victorian.webp",
+      "title": "Victorian Elson and Hardway, 1867–1881",
+      "edition": "Ordnance Survey County Series, first edition, Hampshire LXXXIII.2. The Commons catalogue dates this collection 1867–1881; precise sheet date unverified.",
+      "source": "https://commons.wikimedia.org/wiki/File:Map_of_Portsmouth_and_its_Environs_OS_Map_name_083-02,_Ordnance_Survey,_1867-1881.png",
+      "credit": "Ordnance Survey, Hampshire LXXXIII.2, 1867–1881. Public-domain scan via British History Online and Wikimedia Commons. Modern control locations © OpenStreetMap contributors.",
+      "license": "Public domain",
+      "scale": "1:2,500",
+      "bounds": [
+        [
+          50.810124029041894,
+          -1.16419244194996
+        ],
+        [
+          50.82476122823861,
+          -1.1294496470205293
+        ]
+      ],
+      "projection": "EPSG:3857",
+      "confidence": "Local historic detail; approximate placement only. Do not use as a property or engineering survey.",
+      "coverage": "Elson village, early Hardway waterfront and the former Gosport railway north of Brockhurst. The upper part is largely open fields and harbour.",
+      "resolutionNote": "Archival 1:2,500 sheet. This displays the original printed cartography; no modern roads or inferred buildings have been added.",
+      "rasterDetail": {
+        "width": 3200,
+        "height": 2134,
+        "approxNativeWidth": 11340,
+        "approxNativeHeight": 7521,
+        "processing": "Lanczos downsampling, then cubic reprojection to Web Mercator."
+      },
+      "georeferencing": {
+        "method": "Sheet-grid initial estimate from adjacent LXXXIII.10 modern-control affine; per-sheet median translation from named modern tie points (scale and rotation retained to limit extrapolation); cubic reprojection to Web Mercator.",
+        "controlPoints": [
+          "Ham Lane / Elson Road",
+          "Green Lane / Priory Road"
+        ],
+        "fitDistancesM": {
+          "Ham Lane / Elson Road": 5.1,
+          "Green Lane / Priory Road": 5.1
+        },
+        "checkPoints": 2,
+        "checkPointDistancesM": {
+          "Historic crossing near Rowner Road (road remodelled)": 12.8,
+          "Frater Lane / Elson Road (junction remodelled)": 13.6
+        },
+        "checkPointRmseM": 13.2,
+        "checkPointMaxM": 13.6,
+        "controlReference": "https://www.openstreetmap.org/copyright",
+        "note": "Held-out approximate landmarks compare position to the modern reference, not necessarily unchanged ground survey points. Edges can have visible seams and accuracy declines away from controls."
+      }
+    },
+    {
+      "id": "os-brockhurst-victorian",
+      "file": "os-brockhurst-victorian.webp",
+      "title": "Victorian Brockhurst and Forton, 1867–1881",
+      "edition": "Ordnance Survey County Series, first edition, Hampshire LXXXIII.6. The Commons catalogue dates this collection 1867–1881; precise sheet date unverified.",
+      "source": "https://commons.wikimedia.org/wiki/File:Map_of_Portsmouth_and_its_Environs_OS_Map_name_083-06,_Ordnance_Survey,_1867-1881.png",
+      "credit": "Ordnance Survey, Hampshire LXXXIII.6, 1867–1881. Public-domain scan via British History Online and Wikimedia Commons. Modern control locations © OpenStreetMap contributors.",
+      "license": "Public domain",
+      "scale": "1:2,500",
+      "bounds": [
+        [
+          50.7953290940994,
+          -1.1645085376026054
+        ],
+        [
+          50.810082752995534,
+          -1.129763815153981
+        ]
+      ],
+      "projection": "EPSG:3857",
+      "confidence": "Local historic detail; approximate placement only. Do not use as a property or engineering survey.",
+      "coverage": "Brockhurst, the station area and former railway toward Forton, Ann’s Hill and Forton Barracks.",
+      "resolutionNote": "Archival 1:2,500 sheet. This displays the original printed cartography; no modern roads or inferred buildings have been added.",
+      "rasterDetail": {
+        "width": 3200,
+        "height": 2150,
+        "approxNativeWidth": 11282,
+        "approxNativeHeight": 7543,
+        "processing": "Lanczos downsampling, then cubic reprojection to Web Mercator."
+      },
+      "georeferencing": {
+        "method": "Sheet-grid initial estimate from adjacent LXXXIII.10 modern-control affine; per-sheet median translation from named modern tie points (scale and rotation retained to limit extrapolation); cubic reprojection to Web Mercator.",
+        "controlPoints": [
+          "Station Road / Brockhurst Road",
+          "Mill Road / Brockhurst Road",
+          "Forton Road / Ferrol Road"
+        ],
+        "fitDistancesM": {
+          "Station Road / Brockhurst Road": 2.6,
+          "Mill Road / Brockhurst Road": 7.0,
+          "Forton Road / Ferrol Road": 0.4
+        },
+        "checkPoints": 3,
+        "checkPointDistancesM": {
+          "Station crossing at Military Road": 20.8,
+          "Forton Road / Park Street": 5.8,
+          "Ann’s Hill Cemetery northwest corner": 21.4
+        },
+        "checkPointRmseM": 17.6,
+        "checkPointMaxM": 21.4,
+        "controlReference": "https://www.openstreetmap.org/copyright",
+        "note": "Held-out approximate landmarks compare position to the modern reference, not necessarily unchanged ground survey points. Edges can have visible seams and accuracy declines away from controls."
+      }
+    },
+    {
+      "id": "os-portsea-victorian",
+      "file": "os-portsea-victorian.webp",
+      "title": "Victorian North Gosport, harbour and Portsea, 1867–1881",
+      "edition": "Ordnance Survey County Series, first edition, Hampshire LXXXIII.7. The Commons catalogue dates this collection 1867–1881; precise sheet date unverified.",
+      "source": "https://commons.wikimedia.org/wiki/File:Map_of_Portsmouth_and_its_Environs_OS_Map_name_083-07,_Ordnance_Survey,_1867-1881.png",
+      "credit": "Ordnance Survey, Hampshire LXXXIII.7, 1867–1881. Public-domain scan via British History Online and Wikimedia Commons. Modern control locations © OpenStreetMap contributors.",
+      "license": "Public domain",
+      "scale": "1:2,500",
+      "bounds": [
+        [
+          50.795796773347,
+          -1.129959042405266
+        ],
+        [
+          50.810524719615856,
+          -1.0952147455251673
+        ]
+      ],
+      "projection": "EPSG:3857",
+      "confidence": "Local historic detail; approximate placement only. Do not use as a property or engineering survey.",
+      "coverage": "The Clarence Yard and Priddy’s Hard waterfronts, northern Gosport and Portsea. Much of the sheet is water. The main Gosport passenger terminus is west of this sheet’s edge.",
+      "resolutionNote": "Archival 1:2,500 sheet. This displays the original printed cartography; no modern roads or inferred buildings have been added.",
+      "rasterDetail": {
+        "width": 3200,
+        "height": 2146,
+        "approxNativeWidth": 11305,
+        "approxNativeHeight": 7545,
+        "processing": "Lanczos downsampling, then cubic reprojection to Web Mercator."
+      },
+      "georeferencing": {
+        "method": "Sheet-grid initial estimate from adjacent LXXXIII.10 modern-control affine; per-sheet median translation from named modern tie points (scale and rotation retained to limit extrapolation); cubic reprojection to Web Mercator.",
+        "controlPoints": [
+          "North Street at north Gosport street junction",
+          "Admiralty Road / Queen Street"
+        ],
+        "fitDistancesM": {
+          "North Street at north Gosport street junction": 10.7,
+          "Admiralty Road / Queen Street": 10.7
+        },
+        "checkPoints": 2,
+        "checkPointDistancesM": {
+          "Queen Street / Wickham Street": 5.5,
+          "Prince George Street north control": 8.6
+        },
+        "checkPointRmseM": 7.2,
+        "checkPointMaxM": 8.6,
+        "controlReference": "https://www.openstreetmap.org/copyright",
+        "note": "Held-out approximate landmarks compare position to the modern reference, not necessarily unchanged ground survey points. Edges can have visible seams and accuracy declines away from controls."
+      }
+    },
+    {
+      "id": "os-stokes-pier-victorian",
+      "file": "os-stokes-pier-victorian.webp",
+      "title": "Victorian Stokes Bay Pier and Gilkicker, 1867–1881",
+      "edition": "Ordnance Survey County Series, first edition, Hampshire LXXXIII.14. The Commons catalogue dates this collection 1867–1881; precise sheet date unverified.",
+      "source": "https://commons.wikimedia.org/wiki/File:Map_of_Portsmouth_and_its_Environs_OS_Map_name_083-14,_Ordnance_Survey,_1867-1881.png",
+      "credit": "Ordnance Survey, Hampshire LXXXIII.14, 1867–1881. Public-domain scan via British History Online and Wikimedia Commons. Modern control locations © OpenStreetMap contributors.",
+      "license": "Public domain",
+      "scale": "1:2,500",
+      "bounds": [
+        [
+          50.77195935628321,
+          -1.1647260454518782
+        ],
+        [
+          50.781267788079944,
+          -1.1300714467095596
+        ]
+      ],
+      "projection": "EPSG:3857",
+      "confidence": "Local historic detail; approximate placement only. Do not use as a property or engineering survey.",
+      "coverage": "The original Victorian railway pier and station approach at Stokes Bay, Anglesey and Gilkicker Point. This is not the later naval pier configuration.",
+      "resolutionNote": "Archival 1:2,500 sheet. This displays the original printed cartography; no modern roads or inferred buildings have been added.",
+      "rasterDetail": {
+        "width": 3200,
+        "height": 1359,
+        "approxNativeWidth": 11325,
+        "approxNativeHeight": 4734,
+        "processing": "Lanczos downsampling, then cubic reprojection to Web Mercator."
+      },
+      "georeferencing": {
+        "method": "Sheet-grid initial estimate from adjacent LXXXIII.10 modern-control affine; per-sheet median translation from named modern tie points (scale and rotation retained to limit extrapolation); cubic reprojection to Web Mercator.",
+        "controlPoints": [
+          "Fort Road / Monckton Road",
+          "Fort Monckton western wall point"
+        ],
+        "fitDistancesM": {
+          "Fort Road / Monckton Road": 2.8,
+          "Fort Monckton western wall point": 2.8
+        },
+        "checkPoints": 2,
+        "checkPointDistancesM": {
+          "Fort Road bend (approximate)": 6.0,
+          "Former Stokes Bay rail approach at promenade (alignment check only)": 1.3
+        },
+        "checkPointRmseM": 4.3,
+        "checkPointMaxM": 6.0,
+        "controlReference": "https://www.openstreetmap.org/copyright",
+        "note": "Held-out approximate landmarks compare position to the modern reference, not necessarily unchanged ground survey points. Edges can have visible seams and accuracy declines away from controls."
+      }
+    },
+    {
+      "id": "os-peninsula-six-inch-victorian",
+      "title": "Victorian peninsula · six-inch OS",
+      "file": "os-gosport-peninsula-six-inch.jpg",
+      "edition": "Ordnance Survey County Series, first edition, Hampshire sheets 074, 075, 082, 083. Commons catalogue range 1866–1889; not a common survey date.",
+      "source": "https://commons.wikimedia.org/wiki/Category:Ordnance_Survey_1st_series_1:10560,_Map_of_Hampshire",
+      "sourceSheets": {
+        "074": "https://commons.wikimedia.org/wiki/File:Map_of_Hampshire_Sheet_074,_Ordnance_Survey,_1866-1889.jpg",
+        "075": "https://commons.wikimedia.org/wiki/File:Map_of_Hampshire_Sheet_075,_Ordnance_Survey,_1866-1889.jpg",
+        "082": "https://commons.wikimedia.org/wiki/File:Map_of_Hampshire_Sheet_082,_Ordnance_Survey,_1866-1889.jpg",
+        "083": "https://commons.wikimedia.org/wiki/File:Map_of_Hampshire_Sheet_083,_Ordnance_Survey,_1866-1889.jpg"
+      },
+      "credit": "Ordnance Survey, Hampshire sheets 074, 075, 082, 083. Public-domain facsimiles via British History Online and Wikimedia Commons. Modern control coordinates use OpenStreetMap and Historic England.",
+      "license": "Public domain",
+      "scale": "1:10,560",
+      "bounds": [
+        [
+          50.77,
+          -1.225
+        ],
+        [
+          50.839,
+          -1.078
+        ]
+      ],
+      "projection": "EPSG:3857",
+      "coverage": "Continuous historical scan coverage across the atlas footprint from the Lee-on-the-Solent and Stubbington side through Rowner, Brockhurst and Elson to Gosport, Alverstoke, Stokes Bay and Gilkicker. Modern labels and later railways are not on the original sheets; original blank areas and sheet joins are retained.",
+      "confidence": "Medium-scale historical context; registration is approximate and unsuitable for individual building or platform placement.",
+      "georeferencing": {
+        "method": "Normalised cropped county sheets to their common physical grid, checked the shared joins visually, assembled one continuous raster, then fitted a first-order affine transform to 14 reference landmarks and reprojected to Web Mercator. Original linework untouched apart from scale, transform and cubic resampling.",
+        "fitPoints": 14,
+        "checkPoints": 5,
+        "checkPointRmseM": 31.0,
+        "checkPointMaxM": 59.1,
+        "note": "Five withheld checks inside the crop; 59 m is a lower-confidence Portchester church-vicinity pick, and three central checks are 6–11 m. One additional check outside the crop at Calshot Castle gives 22 m. Residuals are estimated modern alignment uncertainty, not survey accuracy.",
+        "controlReference": [
+          "https://www.openstreetmap.org/copyright",
+          "https://historicengland.org.uk/listing/the-list/list-entry/1229781",
+          "https://historicengland.org.uk/listing/the-list/list-entry/1276419",
+          "https://historicengland.org.uk/listing/the-list/list-entry/1351279",
+          "https://historicengland.org.uk/listing/the-list/list-entry/1094332"
+        ]
+      }
+    },
+    {
+      "id": "os-victorian-peninsula",
+      "title": "Victorian peninsula · 1866–1889",
+      "edition": "Ordnance Survey County Series first edition, six-inch sheets 074/075/082/083 (catalogued 1866–1889) and 25-inch sheets 83/02, 06, 07, 10, 11, 14 (catalogued 1867–1881). Not a single survey date.",
+      "source": "https://commons.wikimedia.org/wiki/Category:Ordnance_Survey_1st_series_1:10560,_Map_of_Hampshire",
+      "sourceSheets": {
+        "074": "https://commons.wikimedia.org/wiki/File:Map_of_Hampshire_Sheet_074,_Ordnance_Survey,_1866-1889.jpg",
+        "075": "https://commons.wikimedia.org/wiki/File:Map_of_Hampshire_Sheet_075,_Ordnance_Survey,_1866-1889.jpg",
+        "082": "https://commons.wikimedia.org/wiki/File:Map_of_Hampshire_Sheet_082,_Ordnance_Survey,_1866-1889.jpg",
+        "083": "https://commons.wikimedia.org/wiki/File:Map_of_Hampshire_Sheet_083,_Ordnance_Survey,_1866-1889.jpg"
+      },
+      "credit": "Ordnance Survey, Hampshire sheets 074, 075, 082, 083. Public-domain facsimiles via British History Online and Wikimedia Commons. Modern control coordinates use OpenStreetMap and Historic England.",
+      "license": "Public domain",
+      "scale": "1:10,560 overview with 1:2,500 detail",
+      "bounds": [
+        [
+          50.77,
+          -1.225
+        ],
+        [
+          50.839,
+          -1.078
+        ]
+      ],
+      "projection": "EPSG:3857",
+      "coverage": "From Lee-on-the-Solent and Stubbington to Elson, the Gosport waterfront, Alverstoke, Stokes Bay and Gilkicker. Six original detailed 25-inch crops automatically appear at close zoom where available.",
+      "confidence": "Approximate historic registration. Original map detail only: some western and northern areas remain six-inch until further scans are acquired.",
+      "georeferencing": {
+        "method": "Normalised cropped county sheets to their common physical grid, checked the shared joins visually, assembled one continuous raster, then fitted a first-order affine transform to 14 reference landmarks and reprojected to Web Mercator. Original linework untouched apart from scale, transform and cubic resampling.",
+        "fitPoints": 14,
+        "checkPoints": 5,
+        "checkPointRmseM": 31.0,
+        "checkPointMaxM": 59.1,
+        "note": "Five withheld checks inside the crop; 59 m is a lower-confidence Portchester church-vicinity pick, and three central checks are 6–11 m. One additional check outside the crop at Calshot Castle gives 22 m. Residuals are estimated modern alignment uncertainty, not survey accuracy.",
+        "controlReference": [
+          "https://www.openstreetmap.org/copyright",
+          "https://historicengland.org.uk/listing/the-list/list-entry/1229781",
+          "https://historicengland.org.uk/listing/the-list/list-entry/1276419",
+          "https://historicengland.org.uk/listing/the-list/list-entry/1351279",
+          "https://historicengland.org.uk/listing/the-list/list-entry/1094332"
+        ]
+      },
+      "badge": "VICTORIAN OS",
+      "resolutionNote": "Zoom in for original 1:2,500 detail where archived sheets are available. The overview is 1:10,560, not invented street detail. In compact mode, finer sheets load at zoom 16; elsewhere at zoom 15.",
+      "sheets": [
+        {
+          "file": "os-gosport-peninsula-six-inch.jpg",
+          "bounds": [
+            [
+              50.77,
+              -1.225
+            ],
+            [
+              50.839,
+              -1.078
+            ]
+          ],
+          "source": "https://commons.wikimedia.org/wiki/Category:Ordnance_Survey_1st_series_1:10560,_Map_of_Hampshire",
+          "title": "Victorian peninsula · six-inch OS",
+          "credit": "Ordnance Survey, Hampshire sheets 074, 075, 082, 083. Public-domain facsimiles via British History Online and Wikimedia Commons. Modern control coordinates use OpenStreetMap and Historic England.",
+          "attribution": "Ordnance Survey (public domain); modern control points © OpenStreetMap contributors"
+        },
+        {
+          "file": "os-gosport-harbour-victorian.jpg",
+          "bounds": [
+            [
+              50.7812,
+              -1.13018
+            ],
+            [
+              50.7955,
+              -1.09615
+            ]
+          ],
+          "source": "https://commons.wikimedia.org/wiki/File:Map_of_Portsmouth_and_its_Environs_OS_Map_name_083-11,_Ordnance_Survey,_1867-1881.png",
+          "title": "Victorian harbour, c.1881 OS sheet",
+          "credit": "Ordnance Survey, Hampshire sheet LXXXIII.11, c.1881. Public-domain reproduction via British History Online and Wikimedia Commons. Reference control coordinates © OpenStreetMap contributors.",
+          "attribution": "Ordnance Survey (public domain); modern control points © OpenStreetMap contributors",
+          "minZoom": 15,
+          "minZoomCompact": 16
+        },
+        {
+          "file": "os-alverstoke-victorian.jpg",
+          "bounds": [
+            [
+              50.7815,
+              -1.151
+            ],
+            [
+              50.7953,
+              -1.1304
+            ]
+          ],
+          "source": "https://commons.wikimedia.org/wiki/File:Map_of_Portsmouth_and_its_Environs_OS_Map_name_083-10,_Ordnance_Survey,_1867-1881.png",
+          "title": "Victorian Alverstoke, 1867–1881",
+          "credit": "Ordnance Survey, Hampshire sheet LXXXIII.10. Public-domain reproduction via British History Online and Wikimedia Commons. Reference control coordinates © OpenStreetMap contributors.",
+          "attribution": "Ordnance Survey (public domain); modern control points © OpenStreetMap contributors",
+          "minZoom": 15,
+          "minZoomCompact": 16
+        },
+        {
+          "file": "os-elson-victorian.webp",
+          "bounds": [
+            [
+              50.810124029041894,
+              -1.16419244194996
+            ],
+            [
+              50.82476122823861,
+              -1.1294496470205293
+            ]
+          ],
+          "source": "https://commons.wikimedia.org/wiki/File:Map_of_Portsmouth_and_its_Environs_OS_Map_name_083-02,_Ordnance_Survey,_1867-1881.png",
+          "title": "Victorian Elson and Hardway, 1867–1881",
+          "credit": "Ordnance Survey, Hampshire LXXXIII.2, 1867–1881. Public-domain scan via British History Online and Wikimedia Commons. Modern control locations © OpenStreetMap contributors.",
+          "attribution": "Ordnance Survey (public domain); modern control points © OpenStreetMap contributors",
+          "minZoom": 15,
+          "minZoomCompact": 16
+        },
+        {
+          "file": "os-brockhurst-victorian.webp",
+          "bounds": [
+            [
+              50.7953290940994,
+              -1.1645085376026054
+            ],
+            [
+              50.810082752995534,
+              -1.129763815153981
+            ]
+          ],
+          "source": "https://commons.wikimedia.org/wiki/File:Map_of_Portsmouth_and_its_Environs_OS_Map_name_083-06,_Ordnance_Survey,_1867-1881.png",
+          "title": "Victorian Brockhurst and Forton, 1867–1881",
+          "credit": "Ordnance Survey, Hampshire LXXXIII.6, 1867–1881. Public-domain scan via British History Online and Wikimedia Commons. Modern control locations © OpenStreetMap contributors.",
+          "attribution": "Ordnance Survey (public domain); modern control points © OpenStreetMap contributors",
+          "minZoom": 15,
+          "minZoomCompact": 16
+        },
+        {
+          "file": "os-portsea-victorian.webp",
+          "bounds": [
+            [
+              50.795796773347,
+              -1.129959042405266
+            ],
+            [
+              50.810524719615856,
+              -1.0952147455251673
+            ]
+          ],
+          "source": "https://commons.wikimedia.org/wiki/File:Map_of_Portsmouth_and_its_Environs_OS_Map_name_083-07,_Ordnance_Survey,_1867-1881.png",
+          "title": "Victorian North Gosport, harbour and Portsea, 1867–1881",
+          "credit": "Ordnance Survey, Hampshire LXXXIII.7, 1867–1881. Public-domain scan via British History Online and Wikimedia Commons. Modern control locations © OpenStreetMap contributors.",
+          "attribution": "Ordnance Survey (public domain); modern control points © OpenStreetMap contributors",
+          "minZoom": 15,
+          "minZoomCompact": 16
+        },
+        {
+          "file": "os-stokes-pier-victorian.webp",
+          "bounds": [
+            [
+              50.77195935628321,
+              -1.1647260454518782
+            ],
+            [
+              50.781267788079944,
+              -1.1300714467095596
+            ]
+          ],
+          "source": "https://commons.wikimedia.org/wiki/File:Map_of_Portsmouth_and_its_Environs_OS_Map_name_083-14,_Ordnance_Survey,_1867-1881.png",
+          "title": "Victorian Stokes Bay Pier and Gilkicker, 1867–1881",
+          "credit": "Ordnance Survey, Hampshire LXXXIII.14, 1867–1881. Public-domain scan via British History Online and Wikimedia Commons. Modern control locations © OpenStreetMap contributors.",
+          "attribution": "Ordnance Survey (public domain); modern control points © OpenStreetMap contributors",
+          "minZoom": 15,
+          "minZoomCompact": 16
+        }
+      ]
+    },
+    {
+      "id": "os-portsmouth-southampton-1919",
+      "title": "The Solent in the 1919 OS edition",
+      "edition": "Ordnance Survey One-Inch Popular Edition, sheet 132: Portsmouth & Southampton, published 1919",
+      "file": "os-portsmouth-southampton-1919.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_One-Inch_Sheet_132_Portsmouth_%26_Southampton,_Published_1919.jpg",
+      "credit": "Ordnance Survey, sheet 132, published 1919. Public-domain scan via Wikimedia Commons.",
+      "license": "Public domain",
+      "scale": "1:63,360",
+      "bounds": [
+        [
+          50.77,
+          -1.225
+        ],
+        [
+          50.839,
+          -1.078
+        ]
+      ],
+      "projection": "EPSG:3857",
+      "coverage": "Continuous historical sheet coverage from the Lee-on-the-Solent and Stubbington side through Rowner, Brockhurst and Elson to Gosport, Alverstoke, Stokes Bay and Gilkicker; Portsmouth Harbour and neighbouring coast included. Publication year is not the date of every survey observation.",
+      "confidence": "Regional landscape and railway context only. Approximate registration; not suitable for precise buildings, track or platform placement.",
+      "georeferencing": {
+        "method": "First-order affine fit of eight visually matched road/settlement areas between the 1919 scan and the already georeferenced 1945 OS sheet. Approximate checks at modern surviving landmarks. Reprojected to Web Mercator.",
+        "fitPoints": 8,
+        "checkPoints": 4,
+        "checkPointRmseM": 62.4,
+        "checkPointMaxM": 115.4,
+        "note": "Residuals incorporate one-inch map generalisation, possible road changes and manual landmark matching error. Uncertainty varies by location."
+      },
+      "resolutionNote": "Original one-inch period map, not street-scale cartography. Enlargement preserves the printed lines but cannot reveal details that the survey omitted.",
+      "badge": "1919 OS BASEMAP"
+    },
+    {
+      "id": "os-1892-1914-peninsula",
+      "title": "1892–1914 OS 25-inch · partial coverage",
+      "edition": "Ordnance Survey County Series, 25 inches to the mile; NLS mosaic of sheets dating from 1892–1914. The range is for the series, not a verification of each local sheet’s survey date.",
+      "bounds": [
+        [
+          50.764259357116465,
+          -1.23046875
+        ],
+        [
+          50.84757295365388,
+          -1.0986328125
+        ]
+      ],
+      "projection": "EPSG:3857",
+      "source": "https://maps.nls.uk/geo/explore/#zoom=14&lat=50.80500&lon=-1.16800&layers=168&b=1&o=100",
+      "scale": "1:2,500",
+      "credit": "Ordnance Survey County Series (1892–1914). Reproduced with the permission of the National Library of Scotland (CC BY 4.0). Georeferenced by NLS; clipped and converted to WebP.",
+      "license": "CC BY 4.0 (NLS)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "confidence": "NLS geographic registration (not independently checked); different source sheet dates and seams. This is not continuous whole-peninsula street-scale coverage.",
+      "coverage": "Original mapped streets in Lee-on-the-Solent, Brockhurst, Elson, Hardway, Gosport, Alverstoke, and Stokes Bay. There are genuine missing areas around Rowner, Daedalus and western Bridgemary; no modern or inferred features fill them. Some tile downloads were unavailable.",
+      "resolutionNote": "Original 1:2,500 cartography, sampled at zoom 14 for coverage, with available higher-resolution zoom 15 source pixels loaded when zoomed in. Missing detail remains blank or at overview resolution. Individual survey dates vary.",
+      "georeferencing": {
+        "method": "Native NLS Web Mercator XYZ tiles assembled without spatial interpolation. Bounds calculated directly from the XYZ grid. No independent georeferencing accuracy claim."
+      },
+      "tileAudit": {
+        "zoom": 14,
+        "tiles": 36,
+        "fullyOpaque": 14,
+        "missing": 5,
+        "width": 1536,
+        "height": 1536,
+        "higherDetail": {
+          "available": 43,
+          "total": 110,
+          "zoom": 15,
+          "note": "Only successfully retrieved raster pixels added; incomplete tiles transparent over the same source overview."
+        }
+      },
+      "badge": "1892–1914 OS SERIES",
+      "attribution": "Reproduced with the permission of the National Library of Scotland · CC BY 4.0",
+      "sheets": [
+        {
+          "file": "os-hampshire-1892-1914-z14-8136-5496.webp",
+          "bounds": [
+            [
+              50.764259357116465,
+              -1.23046875
+            ],
+            [
+              50.84757295365388,
+              -1.0986328125
+            ]
+          ],
+          "title": "NLS 25-inch overview",
+          "attribution": "Reproduced with the permission of the National Library of Scotland · CC BY 4.0"
+        },
+        {
+          "file": "os-hampshire-1892-1914-z15-16272-10993.webp",
+          "bounds": [
+            [
+              50.778155274659234,
+              -1.23046875
+            ],
+            [
+              50.84063582806036,
+              -1.131591796875
+            ]
+          ],
+          "title": "NLS 25-inch higher detail (available tiles)",
+          "minZoom": 15,
+          "minZoomCompact": 16,
+          "attribution": "Reproduced with the permission of the National Library of Scotland · CC BY 4.0"
+        },
+        {
+          "file": "os-hampshire-1892-1914-z15-16281-10993.webp",
+          "bounds": [
+            [
+              50.778155274659234,
+              -1.131591796875
+            ],
+            [
+              50.84063582806036,
+              -1.109619140625
+            ]
+          ],
+          "title": "NLS 25-inch higher detail (available tiles)",
+          "minZoom": 15,
+          "minZoomCompact": 16,
+          "attribution": "Reproduced with the permission of the National Library of Scotland · CC BY 4.0"
+        },
+        {
+          "file": "os-hampshire-1892-1914-z15-16272-11002.webp",
+          "bounds": [
+            [
+              50.77120783188783,
+              -1.23046875
+            ],
+            [
+              50.778155274659234,
+              -1.131591796875
+            ]
+          ],
+          "title": "NLS 25-inch higher detail (available tiles)",
+          "minZoom": 15,
+          "minZoomCompact": 16,
+          "attribution": "Reproduced with the permission of the National Library of Scotland · CC BY 4.0"
+        }
+      ]
+    }
+  ],
+  "catalogue": []
+}
