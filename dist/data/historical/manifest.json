@@ -700,6 +700,136 @@
           "attribution": "Reproduced with the permission of the National Library of Scotland · CC BY 4.0"
         }
       ]
+    },
+    {
+      "id": "os-sheet-141-1936",
+      "file": "os-sheet-141-gosport-1936.webp",
+      "title": "1936 OS regional overview · Southampton, Portsmouth and Isle of Wight",
+      "badge": "1936 OS BASEMAP",
+      "edition": "Ordnance Survey Fifth Edition, sheet 141, published 1936",
+      "source": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_One-Inch_Sheet_141_Southampton_Portsmouth_and_Isle_of_Wight,_Published_1936.jpg",
+      "credit": "Ordnance Survey. Public-domain scan via Wikimedia Commons.",
+      "license": "Public domain",
+      "scale": "1:63,360",
+      "bounds": [
+        [
+          50.7650163,
+          -1.24
+        ],
+        [
+          50.86,
+          -1.0750154
+        ]
+      ],
+      "projection": "EPSG:3857",
+      "confidence": "Regional overview. Four held landmark checks gave 16.8 m RMS and 21.1 m maximum relative error. Western and northern areas lack independent checks.",
+      "coverage": "Gosport peninsula and Portsmouth Harbour. Alignment beyond the 1945 reference footprint, including north of 50.839° N, is extrapolated.",
+      "resolutionNote": "At one inch to the mile, printed symbols generalise roads and buildings. Use this sheet for regional context.",
+      "georeferencing": {
+        "method": "Affine fit to the registered 1945 sheet using 2,359 matched features weighted across 133 cells. Full-resolution original resampled with cubic interpolation onto a north-up Web Mercator grid.",
+        "checkPoints": 4,
+        "checkPointRmseM": 16.8,
+        "checkPointMaxM": 21.1,
+        "checks": [
+          {
+            "name": "Clayhall/Anglesey",
+            "sourcePixelXY": [
+              9758.703378255907,
+              5093.968343430155
+            ],
+            "lon": -1.1477477,
+            "lat": 50.7846346,
+            "eastNorthErrorM": [
+              -15.637080173945531,
+              -13.012179810091864
+            ],
+            "errorM": 20.342937343868577
+          },
+          {
+            "name": "Bury/Anns Hill",
+            "sourcePixelXY": [
+              9727.960876174862,
+              4860.099650258337
+            ],
+            "lon": -1.1492731,
+            "lat": 50.7929544,
+            "eastNorthErrorM": [
+              -20.98471916033373,
+              2.5998165690789046
+            ],
+            "errorM": 21.145152740780443
+          },
+          {
+            "name": "Clayhall/Haslar",
+            "sourcePixelXY": [
+              10055.09344854581,
+              5129.201976943497
+            ],
+            "lon": -1.1309837,
+            "lat": 50.7830804,
+            "eastNorthErrorM": [
+              -0.02110025813019289,
+              3.89515942647714
+            ],
+            "errorM": 3.8952165765932554
+          },
+          {
+            "name": "Rowner St Mary",
+            "sourcePixelXY": [
+              9328.159702746285,
+              4359.0366069923
+            ],
+            "lon": -1.17236053,
+            "lat": 50.81132085,
+            "eastNorthErrorM": [
+              13.569439541156358,
+              -8.530366868930463
+            ],
+            "errorM": 16.028002008349144
+          }
+        ],
+        "affineControlPoints": [
+          {
+            "Pixel": 7800.5,
+            "Line": 3000.5,
+            "X": -140142.8839333,
+            "Y": 6596733.502085
+          },
+          {
+            "Pixel": 10800.5,
+            "Line": 3000.5,
+            "X": -120976.329379,
+            "Y": 6596502.435589
+          },
+          {
+            "Pixel": 7800.5,
+            "Line": 5400.5,
+            "X": -140329.0226535,
+            "Y": 6581470.132314
+          },
+          {
+            "Pixel": 10800.5,
+            "Line": 5400.5,
+            "X": -121162.4680992,
+            "Y": 6581239.065818
+          }
+        ]
+      },
+      "raster": {
+        "width": 3061,
+        "height": 2789,
+        "format": "WebP",
+        "sourceSHA256": "0080782505bd6cd9d5df6732bc0e16120ac96901f0b9aabe19be174102870edd",
+        "geotransform": [
+          -138036.16858365922,
+          6,
+          0,
+          6596566.606449397,
+          0,
+          -6
+        ],
+        "reproduction": "Verify the Commons original against sourceSHA256. Set the four affine control points (Pixel/Line in the original, X/Y in EPSG:3857). Warp with GDAL order 1, cubic, target EPSG:3857, target extent -1.24 50.765 -1.075 50.86 in EPSG:4326 and 6 x 6 projected metre pixels. Encode RGB with Pillow WebP quality 90, method 6."
+      }
     }
   ],
   "catalogue": []

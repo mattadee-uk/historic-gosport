@@ -24,10 +24,11 @@ const ERAS={
  1952:["The final passenger years, 1952","After wartime bombing, Gosport’s last regular passenger service would end the following year. Older station models are retained as a historical comparison."],
  1968:["Freight's last days, 1968","Regular passenger services were long gone. The main line carried freight until January 1969. The naval network had its own distinct history."]
 };
-const [stations,routes]=await Promise.all([fetch('data/stations.json').then(r=>{if(!r.ok)throw Error('station data');return r.json()}),fetch('data/routes.geojson').then(r=>{if(!r.ok)throw Error('route data');return r.json()})]).catch(e=>{document.getElementById("map-error").hidden=false;document.getElementById("map-error").textContent="Historical data could not load. Refresh the page to try again.";throw e});
+const [stations,routes]=await Promise.all([fetch('data/stations.json?v=8').then(r=>{if(!r.ok)throw Error('station data');return r.json()}),fetch('data/routes.geojson').then(r=>{if(!r.ok)throw Error('route data');return r.json()})]).catch(e=>{document.getElementById("map-error").hidden=false;document.getElementById("map-error").textContent="Historical data could not load. Refresh the page to try again.";throw e});
 let current="all",selected=stations.find(s=>s.id==="royal"),modelsOn=true,tilted=false,showClosed=true,selectedRoutes=new Set(Object.keys(ROUTES)),map=null, mapReady=false, modelScene=null,modelGroups={}, train=null,journeyPlaying=false,journeyAnimation=0,markerMap={},routeSourcesReady=false;
-const historicMaps=await fetch('data/historical/manifest.json?v=7').then(r=>r.ok?r.json():null).then(doc=>Array.isArray(doc?.overlays)?doc.overlays.filter(o=>o.id&&o.bounds&&(o.file||Array.isArray(o.sheets)&&o.sheets.some(s=>s.file&&s.bounds))):[]).catch(()=>[]);
-let displayedBasemapId=null, archiveOnly=false;
+const historicMaps=await fetch('data/historical/manifest.json?v=8').then(r=>r.ok?r.json():null).then(doc=>Array.isArray(doc?.overlays)?doc.overlays.filter(o=>o.id&&o.bounds&&(o.file||Array.isArray(o.sheets)&&o.sheets.some(s=>s.file&&s.bounds))):[]).catch(()=>[]);
+let displayedBasemapId=null, archiveOnly=false, modelLayerFailed=false;
+let centerSheetKey;
 const loadedArchiveLayers=new Map();
 const archiveUrl=file=>new URL("data/historical/"+file,document.baseURI).href;
 const ferryMotion=window.stokesFerryMotion, stokes=stations.find(s=>s.id==="stokes");
@@ -87,7 +88,7 @@ function setArchiveOnly(enabled){
  $("#archive-only").setAttribute("aria-pressed",String(archiveOnly));
  $(".map-area").classList.toggle("scan-only",archiveOnly);
  $("#journey").disabled=archiveOnly;
- $("#models-toggle").disabled=archiveOnly;
+ $("#models-toggle").disabled=archiveOnly||modelLayerFailed;
 
  applyBasemap();updateRoutes();
 }
@@ -107,7 +108,7 @@ function applyBasemap(){
  if(overlay&&displayedBasemapId!==id){
   const source=$("#basemap-source"), title=document.createElement("strong"), link=document.createElement("a");
   title.textContent=[overlay.edition,overlay.scale].filter(Boolean).join(" · ")+". ";link.href=overlay.source;link.target="_blank";link.rel="noopener noreferrer";link.textContent=overlay.sheets?"View primary source":"View original scan";
-  source.replaceChildren(title,document.createTextNode((overlay.coverage||"")+" "),...(overlay.source?[link]:[]),document.createTextNode(" · "+[overlay.license,overlay.confidence].filter(Boolean).join(". ")));
+  source.replaceChildren(title,document.createTextNode((overlay.coverage||"")+" "),...(overlay.source?[link]:[]),document.createTextNode(" · "+[overlay.credit,overlay.license,overlay.confidence].filter(Boolean).join(". ")));
   const citations=[...Object.entries(overlay.sourceSheets||{}).map(([n,source])=>({source,title:"OS six-inch sheet "+n})),...(overlay.sheets||[]).filter(s=>s.source&&(s.minZoom||!overlay.sourceSheets))];
   if(citations?.length){
    const details=document.createElement("details"),heading=document.createElement("summary"), items=document.createElement("ul");
@@ -124,6 +125,31 @@ function applyBasemap(){
  if(!mapReady)return;
  syncArchiveSheets();
 }
+function describeCenterSheet(overlay,sheets){
+ const panel=$("#center-sheet");
+ const {lat,lng}=map.getCenter();
+ const sheet=sheets.slice().reverse().find(({bounds:[[south,west],[north,east]]})=>
+  lat>=south&&lat<=north&&lng>=west&&lng<=east);
+ const key=sheet?.id??overlay?.id??null;
+ if(centerSheetKey===key)return;
+ centerSheetKey=key;
+ panel.hidden=!overlay;
+ panel.replaceChildren();
+ if(!overlay)return;
+ if(!sheet){
+  panel.textContent="Map centre is outside scan coverage. Use the coverage button to return.";
+  return;
+ }
+ const record=historicMaps.find(item=>item.file===sheet.file)||overlay;
+ const rmse=record.georeferencing?.checkPointRmseM;
+ const link=document.createElement("a");
+ link.href=sheet.source||record.source;
+ link.target="_blank";
+ link.rel="noopener noreferrer";
+ link.textContent="Open map source";
+ panel.append("Sheet coverage at map centre · "+sheet.title+". "+record.edition+" · "+record.scale+". ",
+  Number.isFinite(rmse)?"Registration check (RMS): "+rmse+" m. ":record.confidence+" ",link);
+}
 function syncArchiveSheets(){
  if(!mapReady)return;
  const overlay=selectedBasemap(), opacity=1;
@@ -135,6 +161,7 @@ function syncArchiveSheets(){
   if(Array.isArray(overlay.sheets)&&(viewport.getEast()<west||viewport.getWest()>east||viewport.getNorth()<south||viewport.getSouth()>north))return [];
   return [{...sheet, id:`${overlay.id}-${i}`,order:i,title:sheet.title||overlay.title,attribution:sheet.attribution||overlay.attribution||"Ordnance Survey"}];
  });
+ describeCenterSheet(overlay,sheets);
  if(overlay)$("#map-error").hidden=true;
  if(map.type==="leaflet"){map.setModernVisible(!overlay);map.setHistoricalSheets(sheets,opacity);return;}
  if(map.getLayer("modern"))map.setLayoutProperty("modern","visibility",overlay?"none":"visible");
@@ -151,7 +178,7 @@ function syncArchiveSheets(){
   const source="archive-image-"+sheet.id,layer="archive-layer-"+sheet.id;
   if(!loadedArchiveLayers.has(sheet.id)){
    const [[south,west],[north,east]]=sheet.bounds;
-   map.addSource(source,{type:"image",url:archiveUrl(sheet.file),coordinates:[[west,north],[east,north],[east,south],[west,south]],attribution:sheet.attribution});
+   map.addSource(source,{type:"image",url:archiveUrl(sheet.file),coordinates:[[west,north],[east,north],[east,south],[west,south]]});
    map.getSource(source)?.on("error",()=>{if(map.getSource(source)&&selectedBasemap()?.id===overlay?.id)archiveLoadError(sheet.id)});
    map.addLayer({id:layer,type:"raster",source,paint:{"raster-opacity":opacity,"raster-fade-duration":0}},before);
    loadedArchiveLayers.set(sheet.id,{source,layer});
@@ -207,7 +234,12 @@ function selectStation(id,fly=false){
  $("#sources-list").replaceChildren();
  for(const [name,url] of s.sources){const li=document.createElement("li"),a=document.createElement("a");a.textContent=name;a.href=url;a.target="_blank";a.rel="noreferrer";li.append(a);$("#sources-list").append(li)}
  renderStationPicker();updateMapLabels();showModel(s.model);
- if(fly&&mapReady){stopJourney(false);$("#map-title").textContent=s.name;$("#map-subtitle").textContent=s.where+" · "+s.period;tilted=true;$("#tilt-map").textContent="2D view";$("#tilt-map").setAttribute("aria-pressed","true");map.flyTo({center:s.coord,zoom:s.zoom||17.7,pitch:55,bearing:s.angle===90?-28:-19,duration:1400,essential:true})}
+ if(fly&&mapReady){stopJourney(false);$("#map-title").textContent=s.name;$("#map-subtitle").textContent=s.where+" · "+s.period;tilted=!archiveOnly;
+  $("#tilt-map").textContent=tilted?"2D view":"3D view";
+  $("#tilt-map").setAttribute("aria-pressed",String(tilted));
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  map.flyTo({center:s.coord,zoom:s.zoom||17.7,pitch:tilted?55:0,bearing:tilted?(s.angle===90?-28:-19):0,duration:reduced?0:1400});
+ }
 }
 $("#prev-site").onclick=()=>{const v=stations.filter(stationVisible);if(!v.length)return;let i=v.findIndex(s=>s.id===selected.id);if(i<0)i=0;selectStation(v[(i-1+v.length)%v.length].id,true)};
 $("#next-site").onclick=()=>{const v=stations.filter(stationVisible);let i=v.findIndex(s=>s.id===selected.id);if(v.length)selectStation(v[(i+1)%v.length].id,true)};
@@ -243,7 +275,7 @@ function setupMap(){
   map.addLayer({id:"historic-dashes",type:"line",source:"historic",filter:["==",["get","approximate"],true],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":colorExpression,"line-width":3.5,"line-dasharray":[2,2],"line-opacity":baseOpacity}});
   map.addSource("journey-trace",{type:"geojson",data:{type:"FeatureCollection",features:[]}});map.addLayer({id:"journey-trace",type:"line",source:"journey-trace",layout:{"line-cap":"round"},paint:{"line-width":7,"line-color":"#e6ba53","line-opacity":.88}});
   ref=maplibregl.MercatorCoordinate.fromLngLat(origin,0);scl=ref.meterInMercatorCoordinateUnits();
-  try{map.addLayer(makeModelLayer())}catch(err){console.error("3D map layer",err);$("#models-toggle").textContent="Model viewer only";$("#models-toggle").disabled=true;}
+  try{map.addLayer(makeModelLayer())}catch(err){modelLayerFailed=true;console.error("3D map layer",err);$("#models-toggle").textContent="Model viewer only";$("#models-toggle").disabled=true;}
   for(const s of stations){const container=document.createElement("div");container.className="marker-wrap";const b=document.createElement("button");b.className="station-marker";b.style.setProperty('--marker',ROUTES[s.line].color);b.setAttribute("aria-label","Explore "+s.name);const dot=document.createElement("span");dot.className="dot";const label=document.createElement("span");label.className="label";label.textContent=s.short;b.append(dot,label);container.append(b);const marker=new maplibregl.Marker({element:container,anchor:"bottom",offset:[0,-4],pitchAlignment:"viewport",rotationAlignment:"viewport"}).setLngLat(s.coord).addTo(map);markerMap[s.id]=marker;b.addEventListener("click",e=>{e.stopPropagation();selectStation(s.id,true);if(window.innerWidth<=680)setTimeout(()=>$("#detail").scrollIntoView({behavior:"smooth",block:"start"}),900)});}
   applyBasemap();updateRoutes();updateMapLabels();if(selectedBasemap()){setArchiveOnly(true);focusArchive();}else resetMap(false);
  });

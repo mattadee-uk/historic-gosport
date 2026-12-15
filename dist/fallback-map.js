@@ -122,6 +122,7 @@ window.createLeafletAtlas=function({container,stations,routeDefs,groups,ensureGr
   fitFerryBounds(bounds){relief=false;leaf.fitBounds(bounds.map(convert),{paddingTopLeft:[34,220],paddingBottomRight:[41,76],maxZoom:17.9,animate:false});},
 
   getBounds:()=>leaf.getBounds(),
+  getCenter:()=>leaf.getCenter(),
   setModernVisible(visible){
    const present=leaf.hasLayer(tiles);
    if(visible&&!present)tiles.addTo(leaf);
@@ -143,7 +144,8 @@ window.createLeafletAtlas=function({container,stations,routeDefs,groups,ensureGr
   getSource:id=>({setData:id==='historic'?setRouteData:journeyData}),
   triggerRepaint(){modelRender();trainRender();},
   fitBounds(bounds,opts){leaf.fitBounds(bounds.map(convert),{paddingTopLeft:[52,128],paddingBottomRight:[50,40],maxZoom:13,animate:!!opts.duration});},
-  flyTo(opts){relief=!!opts.pitch;leaf.flyTo(convert(opts.center),opts.zoom||17.5,{duration:1.1});setTimeout(()=>modelRender(true),1200);},
+  flyTo(opts){relief=!!opts.pitch;if(opts.duration===0){leaf.setView(convert(opts.center),opts.zoom||17.5,{animate:false});modelRender(true);}
+   else leaf.flyTo(convert(opts.center),opts.zoom||17.5,{duration:(opts.duration??1100)/1000});},
   easeTo(opts){relief=!!opts.pitch;modelRender(true);},
   jumpTo(opts){if(opts.zoom){leaf.setView(convert(opts.center),opts.zoom,{animate:false});relief=true;}else if(performance.now()-lastCentreTick>125){leaf.panTo(convert(opts.center),{animate:false});lastCentreTick=performance.now();}trainRender();},
   zoomIn(){leaf.zoomIn()},zoomOut(){leaf.zoomOut()}
