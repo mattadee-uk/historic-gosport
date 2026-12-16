@@ -1,0 +1,38 @@
+[
+  {
+    "number": "02",
+    "width": 9669,
+    "height": 6448,
+    "tileSize": 1024
+  },
+  {
+    "number": "06",
+    "width": 9669,
+    "height": 6497,
+    "tileSize": 1024
+  },
+  {
+    "number": "07",
+    "width": 9669,
+    "height": 6486,
+    "tileSize": 1024
+  },
+  {
+    "number": "10",
+    "width": 5733,
+    "height": 6075,
+    "tileSize": 1024
+  },
+  {
+    "number": "11",
+    "width": 9471,
+    "height": 6295,
+    "tileSize": 1024
+  },
+  {
+    "number": "14",
+    "width": 9644,
+    "height": 4097,
+    "tileSize": 1024
+  }
+]

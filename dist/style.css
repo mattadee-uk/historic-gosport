@@ -58,3 +58,7 @@ dialog{width:min(700px,calc(100% - 26px));max-height:88dvh;background:var(--pape
 .model-wrap:not(.expanded) #model-focus{display:none}.model-wrap.expanded .model-controls{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 14px)}.model-wrap #model-focus[hidden]{display:none}.model-wrap{background:radial-gradient(ellipse at 48% 50%,#f5f1e7 5%,#e5e9de 80%)}
 
 #map.archive-background{background:#d9d3c6}.archive-actions{flex-wrap:wrap}#archive-map-error{color:#8f3628}
+
+.landmarks{margin:1rem 0;padding:.85rem;border:1px solid #ced9cb;border-radius:8px;background:#fffefa}
+.landmarks h2{margin:0 0 .45rem;font-size:1rem}.landmarks label{display:block;font-size:.8rem}
+.landmarks select{margin-top:.35rem;width:100%}.landmarks p{font-size:.82rem;line-height:1.5}.landmarks p:empty{display:none}

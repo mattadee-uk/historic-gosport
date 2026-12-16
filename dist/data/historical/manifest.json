@@ -81,7 +81,8 @@
         },
         "controlReference": "https://www.openstreetmap.org/copyright",
         "note": "The four withheld landmarks are all on the Portsmouth side. Gosport church matches are fit controls, not independent local checks. The residual includes digitising and street-centre matching error and does not establish building-level accuracy."
-      }
+      },
+      "componentOf": "os-victorian-peninsula"
     },
     {
       "id": "os-alverstoke-victorian",
@@ -126,7 +127,8 @@
         },
         "note": "Christ Church underwent subsequent extensions, so the centre comparison includes footprint change. Junction checks range from 8.5 to 14.1 m; map position is not survey quality.",
         "controlReference": "https://www.openstreetmap.org/copyright"
-      }
+      },
+      "componentOf": "os-victorian-peninsula"
     },
     {
       "id": "os-elson-victorian",
@@ -177,7 +179,8 @@
         "checkPointMaxM": 13.6,
         "controlReference": "https://www.openstreetmap.org/copyright",
         "note": "Held-out approximate landmarks compare position to the modern reference, not necessarily unchanged ground survey points. Edges can have visible seams and accuracy declines away from controls."
-      }
+      },
+      "componentOf": "os-victorian-peninsula"
     },
     {
       "id": "os-brockhurst-victorian",
@@ -231,7 +234,8 @@
         "checkPointMaxM": 21.4,
         "controlReference": "https://www.openstreetmap.org/copyright",
         "note": "Held-out approximate landmarks compare position to the modern reference, not necessarily unchanged ground survey points. Edges can have visible seams and accuracy declines away from controls."
-      }
+      },
+      "componentOf": "os-victorian-peninsula"
     },
     {
       "id": "os-portsea-victorian",
@@ -282,7 +286,8 @@
         "checkPointMaxM": 8.6,
         "controlReference": "https://www.openstreetmap.org/copyright",
         "note": "Held-out approximate landmarks compare position to the modern reference, not necessarily unchanged ground survey points. Edges can have visible seams and accuracy declines away from controls."
-      }
+      },
+      "componentOf": "os-victorian-peninsula"
     },
     {
       "id": "os-stokes-pier-victorian",
@@ -333,7 +338,8 @@
         "checkPointMaxM": 6.0,
         "controlReference": "https://www.openstreetmap.org/copyright",
         "note": "Held-out approximate landmarks compare position to the modern reference, not necessarily unchanged ground survey points. Edges can have visible seams and accuracy declines away from controls."
-      }
+      },
+      "componentOf": "os-victorian-peninsula"
     },
     {
       "id": "os-peninsula-six-inch-victorian",
@@ -377,11 +383,12 @@
           "https://historicengland.org.uk/listing/the-list/list-entry/1351279",
           "https://historicengland.org.uk/listing/the-list/list-entry/1094332"
         ]
-      }
+      },
+      "componentOf": "os-victorian-peninsula"
     },
     {
       "id": "os-victorian-peninsula",
-      "title": "Victorian peninsula · 1866–1889",
+      "title": "Victorian Gosport peninsula",
       "edition": "Ordnance Survey County Series first edition, six-inch sheets 074/075/082/083 (catalogued 1866–1889) and 25-inch sheets 83/02, 06, 07, 10, 11, 14 (catalogued 1867–1881). Not a single survey date.",
       "source": "https://commons.wikimedia.org/wiki/Category:Ordnance_Survey_1st_series_1:10560,_Map_of_Hampshire",
       "sourceSheets": {
@@ -422,7 +429,7 @@
         ]
       },
       "badge": "VICTORIAN OS",
-      "resolutionNote": "Zoom in for original 1:2,500 detail where archived sheets are available. The overview is 1:10,560, not invented street detail. In compact mode, finer sheets load at zoom 16; elsewhere at zoom 15.",
+      "resolutionNote": "The six-inch overview covers the peninsula. Six first-edition 25-inch sheets supply finer detail locally. At zoom 17, visible tiles load directly from the full-resolution scans. Sheet joins and historical positions are approximate.",
       "sheets": [
         {
           "file": "os-gosport-peninsula-six-inch.jpg",
@@ -458,7 +465,13 @@
           "credit": "Ordnance Survey, Hampshire sheet LXXXIII.11, c.1881. Public-domain reproduction via British History Online and Wikimedia Commons. Reference control coordinates © OpenStreetMap contributors.",
           "attribution": "Ordnance Survey (public domain); modern control points © OpenStreetMap contributors",
           "minZoom": 15,
-          "minZoomCompact": 16
+          "minZoomCompact": 16,
+          "detailGrid": {
+            "number": "11",
+            "width": 9471,
+            "height": 6295,
+            "tileSize": 1024
+          }
         },
         {
           "file": "os-alverstoke-victorian.jpg",
@@ -477,7 +490,13 @@
           "credit": "Ordnance Survey, Hampshire sheet LXXXIII.10. Public-domain reproduction via British History Online and Wikimedia Commons. Reference control coordinates © OpenStreetMap contributors.",
           "attribution": "Ordnance Survey (public domain); modern control points © OpenStreetMap contributors",
           "minZoom": 15,
-          "minZoomCompact": 16
+          "minZoomCompact": 16,
+          "detailGrid": {
+            "number": "10",
+            "width": 5733,
+            "height": 6075,
+            "tileSize": 1024
+          }
         },
         {
           "file": "os-elson-victorian.webp",
@@ -496,7 +515,13 @@
           "credit": "Ordnance Survey, Hampshire LXXXIII.2, 1867–1881. Public-domain scan via British History Online and Wikimedia Commons. Modern control locations © OpenStreetMap contributors.",
           "attribution": "Ordnance Survey (public domain); modern control points © OpenStreetMap contributors",
           "minZoom": 15,
-          "minZoomCompact": 16
+          "minZoomCompact": 16,
+          "detailGrid": {
+            "number": "02",
+            "width": 9669,
+            "height": 6448,
+            "tileSize": 1024
+          }
         },
         {
           "file": "os-brockhurst-victorian.webp",
@@ -515,7 +540,13 @@
           "credit": "Ordnance Survey, Hampshire LXXXIII.6, 1867–1881. Public-domain scan via British History Online and Wikimedia Commons. Modern control locations © OpenStreetMap contributors.",
           "attribution": "Ordnance Survey (public domain); modern control points © OpenStreetMap contributors",
           "minZoom": 15,
-          "minZoomCompact": 16
+          "minZoomCompact": 16,
+          "detailGrid": {
+            "number": "06",
+            "width": 9669,
+            "height": 6497,
+            "tileSize": 1024
+          }
         },
         {
           "file": "os-portsea-victorian.webp",
@@ -534,7 +565,13 @@
           "credit": "Ordnance Survey, Hampshire LXXXIII.7, 1867–1881. Public-domain scan via British History Online and Wikimedia Commons. Modern control locations © OpenStreetMap contributors.",
           "attribution": "Ordnance Survey (public domain); modern control points © OpenStreetMap contributors",
           "minZoom": 15,
-          "minZoomCompact": 16
+          "minZoomCompact": 16,
+          "detailGrid": {
+            "number": "07",
+            "width": 9669,
+            "height": 6486,
+            "tileSize": 1024
+          }
         },
         {
           "file": "os-stokes-pier-victorian.webp",
@@ -553,7 +590,13 @@
           "credit": "Ordnance Survey, Hampshire LXXXIII.14, 1867–1881. Public-domain scan via British History Online and Wikimedia Commons. Modern control locations © OpenStreetMap contributors.",
           "attribution": "Ordnance Survey (public domain); modern control points © OpenStreetMap contributors",
           "minZoom": 15,
-          "minZoomCompact": 16
+          "minZoomCompact": 16,
+          "detailGrid": {
+            "number": "14",
+            "width": 9644,
+            "height": 4097,
+            "tileSize": 1024
+          }
         }
       ]
     },

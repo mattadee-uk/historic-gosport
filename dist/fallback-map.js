@@ -112,7 +112,10 @@ window.createLeafletAtlas=function({container,stations,routeDefs,groups,ensureGr
    const e=marker.getElement(),b=e.querySelector("button");b.style.setProperty('--marker',routeDefs[s.line].color);b.setAttribute("aria-label","Explore "+s.name);b.querySelector('.label').textContent=s.short;b.addEventListener('click',event=>{L.DomEvent.stopPropagation(event);onSelect(s.id)});markerMap[s.id]=marker;
  }
  leaf.on('zoomend moveend',()=>{modelRender();ferryRender();onZoom()});leaf.on('dragstart',onDrag);
+ const landmarks=L.geoJSON(null,{style:{color:"#994826",fillColor:"#be864c",fillOpacity:.5,weight:3},
+  pointToLayer:(feature,latlng)=>L.circleMarker(latlng,{radius:7,color:"#994826"})}).addTo(leaf);
  const api={
+  setLandmark(data){landmarks.clearLayers();landmarks.addData(data);},
   type:"leaflet",
   setFerryPosition(state){
    const toggle=!!state!==!!ferryState;ferryState=state;

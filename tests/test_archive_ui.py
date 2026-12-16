@@ -49,8 +49,16 @@ class ArchiveUI(unittest.TestCase):
             if not compact:
                 page.wait_for_function("testMap.getLayer('historic-lines')", timeout=45000)
             selector = page.locator("#basemap-select")
+            self.assertEqual(selector.locator("option").all_text_contents(),
+                             ["Modern", "Victorian", "1919 OS", "1936 OS", "1945 OS"])
+            camera = "() => [testMap.getCenter().lng,testMap.getCenter().lat,testMap.getZoom(),testMap.getPitch?.(),testMap.getBearing?.()]"
+            if not compact:
+                page.evaluate("testMap.jumpTo({center:[-1.16,50.81],zoom:14,pitch:35,bearing:21})")
+            before = page.evaluate(camera)
             modern = selector.input_value()
+            self.assertEqual(selector.locator("option[value*='victorian']").count(), 1)
             selector.select_option("os-sheet-141-1936")
+            self.assertEqual(page.evaluate(camera), before)
             expect(page.locator("#center-sheet")).to_contain_text("16.8 m")
             expect(page.locator("#basemap-source")).to_contain_text("Western and northern")
             if compact:
@@ -61,9 +69,23 @@ class ArchiveUI(unittest.TestCase):
             else:
                 page.wait_for_function("testMap.getSource('archive-image-os-sheet-141-1936-0')?.image?.width === 3061")
                 self.assertEqual(page.evaluate("testMap.getLayoutProperty('modern','visibility')"), "none")
-            selector.select_option("os-victorian-peninsula")
+            page.locator("#archive-only").click()
+            for period in ["os-portsmouth-southampton-1919", "os-solent-1945", modern, "os-victorian-peninsula"]:
+                selector.select_option(period)
+                self.assertEqual(page.evaluate(camera), before)
+            expect(page.locator("#archive-only")).to_have_text("Show Scan Only")
+            page.locator("#archive-only").click()
+            page.locator("#basemap-go").click()
             key = page.locator("#center-sheet")
             expect(key).to_contain_text("six-inch", ignore_case=True)
+            page.locator("#bury-road-go").click()
+            expect(key).to_contain_text("LXXXIII.10")
+            if not compact:
+                self.assertEqual(page.evaluate("testMap.getPitch()"), 62)
+                self.assertEqual(page.evaluate("testMap.getLayoutProperty('bury-road-buildings','visibility')"), "visible")
+            page.locator("#archive-only").click()
+            if not compact:
+                self.assertEqual(page.evaluate("testMap.getLayoutProperty('bury-road-buildings','visibility')"), "none")
             page.locator("#station-picker").get_by_role("button", name="Fort Brockhurst", exact=True).click()
             expect(key).to_contain_text("LXXXIII.6")
             expect(key).to_contain_text("RMS")
@@ -78,6 +100,11 @@ class ArchiveUI(unittest.TestCase):
                 expect(key).to_contain_text("outside scan coverage")
                 page.locator("#basemap-go").click()
                 expect(key).to_contain_text("six-inch", ignore_case=True)
+            page.evaluate("testMap.type==='leaflet' ? testMap.flyTo({center:[-1.151,50.806],zoom:18,duration:0}) : testMap.jumpTo({center:[-1.151,50.806],zoom:18})")
+            if compact:
+                page.wait_for_function("Array.from(document.querySelectorAll('img.leaflet-image-layer')).some(i=>i.src.includes('victorian-detail/06/') && i.naturalWidth>0)")
+            else:
+                page.wait_for_function("Object.keys(testMap.getStyle().sources).some(k=>k.startsWith('archive-image-') && testMap.getSource(k)?.url?.includes('victorian-detail/06/') && testMap.getSource(k)?.image?.width>0)")
             selector.select_option(modern)
             expect(key).to_be_hidden()
             self.assertEqual(page.locator("#models-toggle").is_disabled(),fail_models)

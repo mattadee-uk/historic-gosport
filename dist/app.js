@@ -18,6 +18,7 @@ const ROUTES={
 };
 const ERAS={
  all:["All historical routes","The complete known network at different points in history. Models depict their historic appearance, rather than the modern buildings."],
+ 1881:["The Victorian railway, c.1881","Before the Lee railway opened. The Alverstoke sheet depicts the parish church before the 1885 nave."],
  1898:["The Victorian railway, 1898","Gosport, Royal Victoria, Lee and Stokes Bay were in their passenger heyday. Elmore Halt did not yet exist."],
  1910:["The Edwardian railway, 1910","The royal station was no longer in routine passenger use after Victoria’s death in 1901. Stokes Bay and Lee still carried passengers; Elmore Halt had opened."],
  1932:["Retreat of the branches, 1932","Passenger traffic had ceased on Stokes Bay and Lee. The Lee branch still carried goods; the Fareham–Gosport line served passengers."],
@@ -26,7 +27,8 @@ const ERAS={
 };
 const [stations,routes]=await Promise.all([fetch('data/stations.json?v=8').then(r=>{if(!r.ok)throw Error('station data');return r.json()}),fetch('data/routes.geojson').then(r=>{if(!r.ok)throw Error('route data');return r.json()})]).catch(e=>{document.getElementById("map-error").hidden=false;document.getElementById("map-error").textContent="Historical data could not load. Refresh the page to try again.";throw e});
 let current="all",selected=stations.find(s=>s.id==="royal"),modelsOn=true,tilted=false,showClosed=true,selectedRoutes=new Set(Object.keys(ROUTES)),map=null, mapReady=false, modelScene=null,modelGroups={}, train=null,journeyPlaying=false,journeyAnimation=0,markerMap={},routeSourcesReady=false;
-const historicMaps=await fetch('data/historical/manifest.json?v=8').then(r=>r.ok?r.json():null).then(doc=>Array.isArray(doc?.overlays)?doc.overlays.filter(o=>o.id&&o.bounds&&(o.file||Array.isArray(o.sheets)&&o.sheets.some(s=>s.file&&s.bounds))):[]).catch(()=>[]);
+const historicMaps=await fetch('data/historical/manifest.json?v=9').then(r=>r.ok?r.json():null).then(doc=>Array.isArray(doc?.overlays)?doc.overlays.filter(o=>o.id&&o.bounds&&(o.file||Array.isArray(o.sheets)&&o.sheets.some(s=>s.file&&s.bounds))):[]).catch(()=>[]);
+let preferScanOnly=true;
 let displayedBasemapId=null, archiveOnly=false, modelLayerFailed=false;
 let centerSheetKey;
 const loadedArchiveLayers=new Map();
@@ -44,21 +46,36 @@ const basemapBadge=o=>o.badge||(o.id==="os-gosport-harbour-victorian"?"c.1881 OS
 function initBasemap(){
  if(!historicMaps.length)return;
  const select=$("#basemap-select");
- for(const overlay of [...historicMaps].reverse()){
-  const option=document.createElement("option");option.value=overlay.id;option.textContent=overlay.title;select.append(option);
+ const periods=[
+  ["os-victorian-peninsula","Victorian"],
+  ["os-portsmouth-southampton-1919","1919 OS"],
+  ["os-sheet-141-1936","1936 OS"],
+  ["os-solent-1945","1945 OS"]
+ ];
+ for(const [id,label] of periods){
+  if(historicMaps.some(o=>o.id===id))select.add(new Option(label,id));
  }
  const initial=new URLSearchParams(location.search).get("archive");
- if(historicMaps.some(o=>o.id===initial))select.value=initial;
+ const legacy=historicMaps.find(o=>o.id===initial);
+ if(legacy)select.value=periods.some(([id])=>id===initial)?initial:"os-victorian-peninsula";
  $("#archive-compat").onclick=()=>{
   const u=new URL(location.href);u.searchParams.set("lite","1");u.searchParams.set("archive",select.value);location.href=u.href;
  };
  $("#basemap-panel").hidden=false;
  select.addEventListener("change",()=>{
   $("#archive-map-error").hidden=true;
-  if(!selectedBasemap()){if(archiveOnly)setArchiveOnly(false);else applyBasemap();return;}
-  setArchiveOnly(true);focusArchive(false);
+  setArchiveOnly(!!selectedBasemap()&&preferScanOnly);
  });
- $("#archive-only").addEventListener("click",()=>setArchiveOnly(!archiveOnly));
+ $("#archive-only").addEventListener("click",()=>{preferScanOnly=!archiveOnly;setArchiveOnly(preferScanOnly)});
+ $("#bury-road-go").addEventListener("click",()=>{
+  if(!mapReady)return;
+  preferScanOnly=false;setArchiveOnly(false);
+  const camera={center:BuryRoadScene.center,zoom:19.3,pitch:62,bearing:-18,duration:0};
+  if(map.type==="leaflet")map.flyTo({...camera,pitch:0});else map.jumpTo(camera);
+  tilted=map.type!=="leaflet";
+  $("#tilt-map").setAttribute("aria-pressed",String(tilted));
+  $("#tilt-map").textContent=tilted?"2D view":"3D view";
+ });
  $("#basemap-go").addEventListener("click",()=>focusArchive(true));
 }
 function focusArchive(scroll=false){
@@ -96,12 +113,15 @@ function applyBasemap(){
  if(!historicMaps.length)return;
  const overlay=selectedBasemap(), id=overlay?.id||null;
 
+ const isVictorian=id==="os-victorian-peninsula";
+ $("#bury-road-panel").hidden=!isVictorian;
+ if(mapReady)BuryRoadScene.show(map,isVictorian&&!archiveOnly);
  $("#basemap-details").hidden=!overlay;
  $("#archive-compat").hidden=compactMode||!gpuAvailable;
  $("#basemap-badge").textContent=overlay?basemapBadge(overlay):"MODERN BASEMAP";
  $("#map").classList.toggle("archive-background",!!overlay);
  $("#map-caption").textContent=overlay
-  ? (archiveOnly?"Original scans only. ":"Optional railway reconstructions over the original scans. ")+"Blank areas are outside digitised coverage."
+  ? (archiveOnly?"Original scans only. ":"Optional railway reconstructions over the original scans. ")+(map?.type==="leaflet"?"Pinch or zoom to inspect the scan.":"Right-drag to rotate and tilt. Choose 3D view for a preset angle.")+" Blank areas are outside digitised coverage."
   : "Click a station to explore its 3D reconstruction. Zoom or tilt the map for a close-up.";
  if($("#map-title").textContent==="The railway peninsula")$("#map-subtitle").textContent=overlay?(overlay.title+(archiveOnly?" · original map content":" beneath the railway overlay.")):"Explore the lines as they ran, over the streets of today.";
  if(displayedBasemapId!==id)$("#archive-sheet-citations")?.remove();
@@ -150,18 +170,42 @@ function describeCenterSheet(overlay,sheets){
  panel.append("Sheet coverage at map centre · "+sheet.title+". "+record.edition+" · "+record.scale+". ",
   Number.isFinite(rmse)?"Registration check (RMS): "+rmse+" m. ":record.confidence+" ",link);
 }
+// A sheet's image and its tiles share the same Web Mercator rectangle.
+function visibleDetailTiles(sheet,viewport){
+ const {width,height,tileSize,number}=sheet.detailGrid;
+ const [[south,west],[north,east]]=sheet.bounds;
+ const merc=lat=>Math.asinh(Math.tan(lat*Math.PI/180));
+ const northY=merc(north), spanY=northY-merc(south);
+ const latitude=y=>Math.atan(Math.sinh(northY-y/height*spanY))*180/Math.PI;
+ const longitude=x=>west+x/width*(east-west);
+ const visible=[];
+ for(let y=0;y<height;y+=tileSize){
+  const top=latitude(y),bottom=latitude(Math.min(height,y+tileSize));
+  if(top<viewport.getSouth()||bottom>viewport.getNorth())continue;
+  for(let x=0;x<width;x+=tileSize){
+   const left=longitude(x),right=longitude(Math.min(width,x+tileSize));
+   if(right<viewport.getWest()||left>viewport.getEast())continue;
+   const address=(x/tileSize)+"-"+(y/tileSize);
+   visible.push({...sheet,id:sheet.id+"-"+address,file:"victorian-detail/"+number+"/"+address+".webp",
+    bounds:[[bottom,left],[top,right]]});
+  }
+ }
+ return visible;
+}
 function syncArchiveSheets(){
  if(!mapReady)return;
  const overlay=selectedBasemap(), opacity=1;
  const viewport=map.getBounds();
  const list=overlay?(overlay.sheets||[overlay]):[];
- const sheets=list.flatMap((sheet,i)=>{
+ const visibleSheets=list.flatMap((sheet,i)=>{
   if(!sheet.file||!sheet.bounds||map.getZoom()<(compactMode?(sheet.minZoomCompact??sheet.minZoom??0):(sheet.minZoom??0)))return [];
   const [[south,west],[north,east]]=sheet.bounds;
   if(Array.isArray(overlay.sheets)&&(viewport.getEast()<west||viewport.getWest()>east||viewport.getNorth()<south||viewport.getSouth()>north))return [];
   return [{...sheet, id:`${overlay.id}-${i}`,order:i,title:sheet.title||overlay.title,attribution:sheet.attribution||overlay.attribution||"Ordnance Survey"}];
  });
- describeCenterSheet(overlay,sheets);
+ describeCenterSheet(overlay,visibleSheets);
+ const sheets=visibleSheets.flatMap(sheet=>sheet.detailGrid&&map.getZoom()>=17
+  ?visibleDetailTiles(sheet,viewport):[sheet]);
  if(overlay)$("#map-error").hidden=true;
  if(map.type==="leaflet"){map.setModernVisible(!overlay);map.setHistoricalSheets(sheets,opacity);return;}
  if(map.getLayer("modern"))map.setLayoutProperty("modern","visibility",overlay?"none":"visible");
@@ -191,9 +235,40 @@ const colorExpression=["match",["get","route"],...Object.entries(ROUTES).flatMap
 const origin=[-1.16,50.81];let ref=null,scl=1;
 function statusOf(r,year){if(year==="all")return "active";if(!r.open)return "other";const y=Number(year);if(y<r.open)return "future";if(y<=r.close)return "active";if(r.freight&&y<=r.freight)return "freight";return "closed";}
 function stationVisible(s){if(!selectedRoutes.has(s.line))return false;const status=statusOf(s,current);return status==="active"||status==="freight"||(showClosed&&status!=="future")}
+function syncLandmark(){
+ const select=$("#landmark-select");
+ select.disabled=false;
+ const item=window.atlasLandmarks[select.value];
+ const visible=item&&!archiveOnly&&modelsOn&&current===item.era&&selectedBasemap()?.id===item.map;
+ const data={type:"FeatureCollection",features:visible?[{type:"Feature",properties:{},geometry:item.geometry}]:[]};
+ if(map.type==="leaflet")map.setLandmark(data);
+ else map.getSource("landmarks")?.setData(data);
+}
+$("#landmark-select").onchange=event=>{
+ const item=window.atlasLandmarks[event.target.value];
+ const note=$("#landmark-note");
+ note.replaceChildren();
+ if(!item){syncLandmark();return;}
+ const selector=$("#basemap-select");
+ selector.value=item.map;
+ selector.dispatchEvent(new Event("change"));
+ document.querySelector('[data-era="'+item.era+'"]').click();
+ modelsOn=true;
+ if(!modelLayerFailed){$("#models-toggle").textContent="Models on";$("#models-toggle").setAttribute("aria-pressed","true");}
+ setArchiveOnly(false);
+ note.append(item.note+" ");
+ for(const [name,url] of item.sources){
+  const link=document.createElement("a");link.href=url;link.textContent=name;link.target="_blank";link.rel="noopener noreferrer";note.append(link," ");
+ }
+ $("#map-title").textContent=item.name;
+ $("#map-subtitle").textContent=item.era+" · "+({Point:"Approximate site",LineString:"Mapped pier alignment",Polygon:"Mapped ground plan · illustrative height"}[item.geometry.type]);
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ map.flyTo({center:item.center,zoom:item.zoom,pitch:map.type==="leaflet"?0:52,bearing:-18,duration:reduced?0:700});
+ $("#map").scrollIntoView({block:"start",behavior:reduced?"instant":"smooth"});
+};
 function updateRoutes(){
  if(!mapReady||!routeSourcesReady)return;
- updateFerryControl();
+ syncLandmark();updateFerryControl();
  const updated={type:"FeatureCollection",features:routes.features.filter(f=>{
   if(archiveOnly)return false;
   if(!selectedRoutes.has(f.properties.route))return false;const st=statusOf(ROUTES[f.properties.route],current);if(st==="future")return false;if(showClosed||st==="active"||st==="freight")return true;return false;
@@ -267,6 +342,7 @@ function setupMap(){
  map.on("sourcedata",e=>{if(e.sourceId==="osm"&&e.isSourceLoaded)$("#map-error").hidden=true});
  map.on("load",()=>{
   mapReady=true;
+  map.addSource("landmarks",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
   map.addSource("historic",{type:"geojson",data:routes});routeSourcesReady=true;
   const baseOpacity=["match",["get","status"],"closed",.33,"other",.54,"freight",.80,.96];
   // Broad pale casing keeps rail traces legible against modern roads.
@@ -274,10 +350,18 @@ function setupMap(){
   map.addLayer({id:"historic-lines",type:"line",source:"historic",filter:["==",["get","approximate"],false],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":colorExpression,"line-width":["interpolate",["linear"],["zoom"],11,2.8,15,4.8,19,7],"line-opacity":baseOpacity}});
   map.addLayer({id:"historic-dashes",type:"line",source:"historic",filter:["==",["get","approximate"],true],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":colorExpression,"line-width":3.5,"line-dasharray":[2,2],"line-opacity":baseOpacity}});
   map.addSource("journey-trace",{type:"geojson",data:{type:"FeatureCollection",features:[]}});map.addLayer({id:"journey-trace",type:"line",source:"journey-trace",layout:{"line-cap":"round"},paint:{"line-width":7,"line-color":"#e6ba53","line-opacity":.88}});
+  map.addLayer({id:"landmark-volume",type:"fill-extrusion",source:"landmarks",filter:["==","$type","Polygon"],paint:{"fill-extrusion-height":8,"fill-extrusion-color":"#b47742","fill-extrusion-opacity":.9}});
+  map.addLayer({id:"landmark-alignment",type:"line",source:"landmarks",filter:["==","$type","LineString"],paint:{"line-color":"#9a4626","line-width":5}});
+  map.addLayer({id:"landmark-site",type:"circle",source:"landmarks",filter:["==","$type","Point"],paint:{"circle-radius":7,"circle-color":"#9a4626","circle-stroke-width":2,"circle-stroke-color":"#fff4df"}});
   ref=maplibregl.MercatorCoordinate.fromLngLat(origin,0);scl=ref.meterInMercatorCoordinateUnits();
   try{map.addLayer(makeModelLayer())}catch(err){modelLayerFailed=true;console.error("3D map layer",err);$("#models-toggle").textContent="Model viewer only";$("#models-toggle").disabled=true;}
   for(const s of stations){const container=document.createElement("div");container.className="marker-wrap";const b=document.createElement("button");b.className="station-marker";b.style.setProperty('--marker',ROUTES[s.line].color);b.setAttribute("aria-label","Explore "+s.name);const dot=document.createElement("span");dot.className="dot";const label=document.createElement("span");label.className="label";label.textContent=s.short;b.append(dot,label);container.append(b);const marker=new maplibregl.Marker({element:container,anchor:"bottom",offset:[0,-4],pitchAlignment:"viewport",rotationAlignment:"viewport"}).setLngLat(s.coord).addTo(map);markerMap[s.id]=marker;b.addEventListener("click",e=>{e.stopPropagation();selectStation(s.id,true);if(window.innerWidth<=680)setTimeout(()=>$("#detail").scrollIntoView({behavior:"smooth",block:"start"}),900)});}
   applyBasemap();updateRoutes();updateMapLabels();if(selectedBasemap()){setArchiveOnly(true);focusArchive();}else resetMap(false);
+ });
+ map.on("moveend",()=>{
+  tilted=map.getPitch()>1||Math.abs(map.getBearing())>1;
+  $("#tilt-map").setAttribute("aria-pressed",String(tilted));
+  $("#tilt-map").textContent=tilted?"Reset orientation":"3D view";
  });
  map.on("zoomend",updateMapLabels);map.on("moveend",syncArchiveSheets);
  map.on("dragstart",()=>{if(journeyPlaying)stopJourney(false);pauseFerry()});
@@ -307,7 +391,7 @@ function resetMap(animate=true){
  map.fitBounds([[-1.208,50.774],[-1.114,50.856]],{padding:{top:115,right:55,bottom:30,left:55},pitch:0,bearing:0,duration:animate?900:0,maxZoom:13.4});
 }
 $("#reset-map").onclick=()=>resetMap();
-$("#tilt-map").onclick=()=>{if(!mapReady)return;closeFerry();stopJourney(false);tilted=!tilted;$("#tilt-map").setAttribute("aria-pressed",tilted);$("#tilt-map").textContent=tilted?"2D view":"3D view";map.easeTo({pitch:tilted?55:0,bearing:tilted?-20:0,duration:650})};
+$("#tilt-map").onclick=()=>{if(!mapReady)return;closeFerry();stopJourney(false);tilted=!tilted;$("#tilt-map").setAttribute("aria-pressed",tilted);$("#tilt-map").textContent=tilted?"2D view":"3D view";map.easeTo({pitch:tilted?55:0,bearing:tilted?-20:0,duration:window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:650})};
 $("#models-toggle").onclick=()=>{closeFerry();modelsOn=!modelsOn;$("#models-toggle").setAttribute("aria-pressed",modelsOn);$("#models-toggle").textContent=modelsOn?"Models on":"Models off";updateRoutes()};
 // Interactive station model viewer.
 const stationDetailViews={
