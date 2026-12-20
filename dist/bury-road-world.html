@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="bury-road-world.css">
 <script defer src="vendor/three.min.js"></script>
 <script defer src="bury-road.js?v=12"></script>
-<script defer src="bury-road-world.js"></script>
+<script defer src="bury-road-world.js?v=13"></script>
 </head>
 <body>
 <main>
@@ -23,11 +23,20 @@
 <button id="orbit">Orbit view</button><button id="street">Street view</button>
 <button id="near" aria-label="Zoom in">+</button><button id="far" aria-label="Zoom out">−</button>
 <button id="walk">Pause people</button>
+<button id="take-control">Walk as a pedestrian</button><button id="leave" hidden>Exit walk</button>
+<div id="walk-directions" hidden aria-label="Walking directions">
+<button data-key="w" aria-label="Walk forward">↑</button>
+<button data-key="a" aria-label="Step left">←</button>
+<button data-key="s" aria-label="Walk back">↓</button>
+<button data-key="d" aria-label="Step right">→</button>
+</div>
 </div>
 </section>
-<p class="hint">Drag to look around. Use + and − to get closer or pull back.</p>
+<p class="hint" id="walk-status" role="status">Click a pedestrian to take control, or choose Walk as a pedestrian.</p>
 <details id="evidence"><summary>Original scan and reconstruction notes</summary>
 <p>The road and three building footprints follow printed outlines on Hampshire sheet LXXXIII.10. Brickwork, doors, sash windows, roofs, clothing and pedestrians are illustrative. The neutral ground marks the study area. Land use beyond the traced outlines is unknown in this model.</p>
+<p>The architectural treatment draws on local descriptions of brick, slate and sash windows. The exact appearance of these three traced buildings is unverified. The materials are drawn procedurally and use no archive photographs.</p>
+<p><a href="https://historicengland.org.uk/listing/the-list/list-entry/1276904">Abingdon House listing</a> · <a href="https://historicengland.org.uk/listing/the-list/list-entry/1276905">Bricklands listing</a></p>
 <p>This scene represents one survey state. A second dated, registered source is needed to establish which individual buildings appeared, changed or disappeared.</p>
 <a href="https://commons.wikimedia.org/wiki/File:Map_of_Portsmouth_and_its_Environs_OS_Map_name_083-10,_Ordnance_Survey,_1867-1881.png">View the original Ordnance Survey sheet</a>
 <img src="data/historical/os-alverstoke-victorian.jpg" loading="lazy" width="1080" height="1144" alt="Registered scan of Hampshire LXXXIII.10, including Bury Road in the upper part">

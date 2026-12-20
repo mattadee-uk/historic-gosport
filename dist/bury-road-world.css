@@ -17,3 +17,5 @@ button[aria-pressed="true"] { background:#cfddbf }
 details { border-top:1px solid #c4baa7; padding:1rem 0 }
 summary { cursor:pointer; font-weight:600 }
 details img { display:block; margin-top:1rem; width:min(100%, 45rem); height:auto }
+#walk-directions { display:flex; flex-wrap:wrap; gap:.35rem }
+#walk-directions button { touch-action:none; min-width:44px }
