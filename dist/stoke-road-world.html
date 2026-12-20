@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stoke Road · Olympia · Gosport Through Time</title>
+<link rel="stylesheet" href="bury-road-world.css">
+<script defer src="vendor/three.min.js"></script>
+<script defer src="stoke-road-world.js"></script>
+<script defer src="bury-road-world.js?v=14"></script>
+</head>
+<body>
+<main>
+<header>
+<a href="./?archive=os-victorian-peninsula">Back to the atlas</a>
+<h1>Stoke Road · Olympia</h1>
+<p>Gosport · Around 1927</p>
+</header>
+<section class="viewport" aria-label="Interactive Stoke Road scene">
+<canvas id="world" tabindex="0" aria-label="Stoke Road in 3D. Use arrow keys to orbit or adjust the view." hidden></canvas>
+<p id="unavailable">Loading the street scene…</p>
+<div class="controls" id="controls" hidden>
+<button id="orbit">Orbit view</button><button id="street">Photo viewpoint</button>
+<button id="near" aria-label="Zoom in">+</button><button id="far" aria-label="Zoom out">−</button>
+<button id="walk">Pause people</button>
+<button id="take-control">Walk as a pedestrian</button><button id="leave" hidden>Exit walk</button>
+<div id="walk-directions" hidden aria-label="Walking directions">
+<button data-key="w" aria-label="Walk forward">↑</button>
+<button data-key="a" aria-label="Step left">←</button>
+<button data-key="s" aria-label="Walk back">↓</button>
+<button data-key="d" aria-label="Step right">→</button>
+</div>
+</div>
+</section>
+<p class="hint" id="walk-status" role="status">Click a pedestrian to take control, or choose Walk as a pedestrian.</p>
+<details id="evidence"><summary>Photograph and reconstruction notes</summary>
+<p>The Olympia stood at 48 Stoke Road by Queen’s Road. The frontage, shop canopies, bracket lamp and kerb follow the view published by The News and captioned about 1927. The earlier Hampshire Cultural Trust record is separately dated around 1915.</p>
+<p>The location was checked against the atlas’s registered historic OS mapping. The scene uses local coordinates around the documented corner. Frontage widths, depth behind the photograph, street dimensions, colours and planting are interpretive. The delivery van and pedestrians represent the period. The image does not identify the vehicle at the kerb confidently. The model uses original artwork and includes only the Olympia lettering verified in the photograph.</p>
+<ul>
+<li><a href="https://www.portsmouth.co.uk/heritage-and-retro/retro/26-fascinating-images-show-what-life-looked-like-in-gosport-1921-1940-3444814?page=7">The News archive photograph, about 1927</a></li>
+<li><a href="https://collections.hampshireculture.org.uk/object/photograph-olympia-roller-skating-rink-stoke-road-gosport-hampshire-c1915">Hampshire Cultural Trust record, around 1915</a></li>
+<li><a href="https://cinematreasures.org/theaters/40942">Olympia address and cinema history</a></li>
+<li><a href="https://www.gosportheritage.co.uk/stoke-rd-buildings-people-memories/">Gosport Heritage’s Stoke Road research walk</a></li>
+<li><a href="./?archive=os-portsmouth-southampton-1919">Regional OS map, 1919</a></li>
+<li><a href="https://www.alangodfreymaps.co.uk/hants8310.htm">Catalogue for the 1931 large-scale sheet</a></li>
+<li><a href="https://www.lathes.co.uk/austin-7-vans/">Period light van body reference</a></li>
+</ul>
+</details>
+</main>
+</body>
+</html>

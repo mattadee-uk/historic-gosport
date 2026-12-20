@@ -1,4 +1,5 @@
 (() => {
+  const stoke=window.StokeRoadStreet;
   const $ = id => document.getElementById(id);
   const canvas = $("world");
   const T = window.THREE;
@@ -22,7 +23,8 @@
   const sun = new T.DirectionalLight("#ffe1b5", 2.1);
   sun.position.set(-40, 65, 28);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1024,1024);
+  const shadowSize=stoke&&matchMedia("(pointer:coarse)").matches?512:1024;
+  sun.shadow.mapSize.set(shadowSize,shadowSize);
   Object.assign(sun.shadow.camera,{left:-69,right:69,top:38,bottom:-38,near:1,far:135});
   sun.shadow.normalBias = .12;
   sun.shadow.bias = -.00015;
@@ -93,13 +95,10 @@
     return surface;
   }
 
-  outline([[-78,-43],[79,-43],[79,15],[-78,15]],.04,groundGravel).position.y=-.09;
-  const survey = {
-    catalogue: "1867–1881",
-    features: BuryRoadScene.traces
-  };
+  if (!stoke) outline([[-78,-43],[79,-43],[79,15],[-78,15]],.04,groundGravel).position.y=-.09;
+  const survey = stoke ? [] : BuryRoadScene.traces;
   const footprints=[];
-  for (const [i, feature] of survey.features.entries()) {
+  for (const [i, feature] of survey.entries()) {
     const points = feature.pixels.map(metres);
     if (feature.kind === "street") {
       outline(points, .025, roadGravel);
@@ -180,6 +179,8 @@
     }
   }
 
+  if(stoke)stoke.build({T,world,mesh,cube,ball,outline,footprints,brickwork,slate,roadGravel});
+
   const cylinder=new T.CylinderGeometry(1,1,1,12);
   function pedestrian(coat,skin,skirt,hat,phase){
     const group=new T.Group();
@@ -255,7 +256,7 @@
     selectView(false);
   }
   function canStand(x,z){
-    if(x < -72 || x > 72 || z < -41 || z > 13)return false;
+    if(stoke ? !stoke.inBounds(x,z) : x < -72 || x > 72 || z < -41 || z > 13)return false;
     const pad=.34;
     for(const points of footprints){
       let inside=false;
@@ -303,7 +304,7 @@
   motion(paused);
   reduced.addEventListener("change",event=>motion(event.matches));
   function draw(now) {
-    const dt=Math.min((now-last)/1000,.05);
+    const dt=Math.min((now-last)/1000,stoke?.16:.05);
     if (!paused) walkingTime+=dt;
     last=now;
     walkers.forEach(({group,limbs,shadow,phase},i)=>{
@@ -312,7 +313,10 @@
       if(player?.actor.group===group)return;
       const beat=walkingTime*9+i*1.4;
       const bob=.018*(1-Math.cos(beat*2));
-      group.position.set(-64+x*130,.03+bob,(i%2?2:6)-x*5);
+      if(stoke){
+        const spot=stoke.walk(x,i);
+        group.position.set(spot[0],.03+bob+stoke.kerbHeight(spot[0],spot[1]),spot[1]);
+      } else group.position.set(-64+x*130,.03+bob,(i%2?2:6)-x*5);
       shadow.position.x=group.position.x;
       shadow.position.z=group.position.z;
       group.rotation.y=progress<=1?Math.PI/2:-Math.PI/2;
@@ -325,14 +329,15 @@
       });
     });
     if(player){
-      movePlayer(dt);
-      camera.position.set(player.x,1.66,player.z);
+      const steps=Math.max(1,Math.ceil(dt/.04));
+      for(let step=0;step<steps;step++)movePlayer(dt/steps);
+      camera.position.set(player.x,1.66+(stoke?.kerbHeight(player.x,player.z)||0),player.z);
       look.set(Math.sin(player.yaw)*Math.cos(player.pitch),Math.sin(player.pitch),Math.cos(player.yaw)*Math.cos(player.pitch));
       camera.lookAt(look.add(camera.position));
       renderer.render(world,camera);
       return;
     }
-    const target = street ? new T.Vector3(0,1.65,-17) : new T.Vector3(-7,1,-11);
+    const target = stoke ? new T.Vector3(...stoke.views[street?"street":"orbit"].target) : street ? new T.Vector3(0,1.65,-17) : new T.Vector3(-7,1,-11);
     camera.position.set(target.x+Math.sin(yaw)*zoom*Math.cos(pitch),
       target.y+Math.sin(pitch)*zoom,target.z+Math.cos(yaw)*zoom*Math.cos(pitch));
     camera.lookAt(target);
@@ -359,6 +364,7 @@
     pitch=street?.003:.48;
     zoom=street?34:105;
     yaw=street?-.13:.28;
+    if(stoke)({pitch,zoom,yaw}=stoke.views[street?"street":"orbit"]);
     $("street").setAttribute("aria-pressed",String(street));
     $("orbit").setAttribute("aria-pressed",String(!street));
   }
