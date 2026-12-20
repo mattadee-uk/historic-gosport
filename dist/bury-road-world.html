@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victorian Bury Road · Gosport Through Time</title>
+<link rel="stylesheet" href="bury-road-world.css">
+<script defer src="vendor/three.min.js"></script>
+<script defer src="bury-road.js?v=12"></script>
+<script defer src="bury-road-world.js"></script>
+</head>
+<body>
+<main>
+<header>
+<a href="./?archive=os-victorian-peninsula">Back to the atlas</a>
+<h1>Victorian Bury Road</h1>
+<p>Alverstoke · First-edition Ordnance Survey, catalogued 1867–1881</p>
+</header>
+<section class="viewport" aria-label="Interactive Bury Road scene">
+<canvas id="world" tabindex="0" aria-label="Bury Road in 3D. Use arrow keys to orbit or adjust the view." hidden></canvas>
+<p id="unavailable">Loading the street scene…</p>
+<div class="controls" id="controls" hidden>
+<button id="orbit">Orbit view</button><button id="street">Street view</button>
+<button id="near" aria-label="Zoom in">+</button><button id="far" aria-label="Zoom out">−</button>
+<button id="walk">Pause people</button>
+</div>
+</section>
+<p class="hint">Drag to look around. Use + and − to get closer or pull back.</p>
+<details id="evidence"><summary>Original scan and reconstruction notes</summary>
+<p>The road and three building footprints follow printed outlines on Hampshire sheet LXXXIII.10. Brickwork, doors, sash windows, roofs, clothing and pedestrians are illustrative. The neutral ground marks the study area. Land use beyond the traced outlines is unknown in this model.</p>
+<p>This scene represents one survey state. A second dated, registered source is needed to establish which individual buildings appeared, changed or disappeared.</p>
+<a href="https://commons.wikimedia.org/wiki/File:Map_of_Portsmouth_and_its_Environs_OS_Map_name_083-10,_Ordnance_Survey,_1867-1881.png">View the original Ordnance Survey sheet</a>
+<img src="data/historical/os-alverstoke-victorian.jpg" loading="lazy" width="1080" height="1144" alt="Registered scan of Hampshire LXXXIII.10, including Bury Road in the upper part">
+</details>
+</main>
+</body>
+</html>

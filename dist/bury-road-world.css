@@ -1,0 +1,19 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f5f1e7; color: #233a32; font: 1rem/1.55 system-ui, sans-serif }
+main { max-width: 76rem; padding: 1.5rem clamp(1rem, 4vw, 3rem); margin: auto }
+header a, details a { color: #315d50; text-underline-offset: .2em }
+h1 { font: 500 clamp(2.2rem, 5vw, 4rem)/1.1 Georgia, serif; margin: .45em 0 .15em }
+header p { margin: 0 0 1.2rem }
+.viewport { background: #e6decb; border: 1px solid #a99e83; border-radius: 12px; overflow: hidden }
+#world { display: block; width: 100%; height: clamp(290px, 56vh, 620px); touch-action: none; cursor: grab }
+#world:active { cursor: grabbing }
+[hidden] { display: none !important }
+#unavailable { padding: 1rem }
+.controls { display:flex; flex-wrap:wrap; gap:.45rem; padding:.65rem; background:#293c33 }
+button { padding:.55rem .8rem; border:0; border-radius:6px; background:#f8efdc; color:#263930; min-height:44px; font:inherit; cursor:pointer }
+button[aria-pressed="true"] { background:#cfddbf }
+:focus-visible { outline:3px solid #a95b34; outline-offset:2px }
+.hint { font-size:.9rem }
+details { border-top:1px solid #c4baa7; padding:1rem 0 }
+summary { cursor:pointer; font-weight:600 }
+details img { display:block; margin-top:1rem; width:min(100%, 45rem); height:auto }

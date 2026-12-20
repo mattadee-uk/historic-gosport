@@ -33,5 +33,5 @@ window.BuryRoadScene = (() => {
     }
     for (const id of layers) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", visible ? "visible" : "none");
   }
-  return {show, center: coordinate([408,232])};
+  return {show, traces, center: coordinate([408,232])};
 })();
