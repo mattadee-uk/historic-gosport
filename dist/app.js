@@ -27,7 +27,7 @@ const ERAS={
 };
 const [stations,routes]=await Promise.all([fetch('data/stations.json?v=8').then(r=>{if(!r.ok)throw Error('station data');return r.json()}),fetch('data/routes.geojson').then(r=>{if(!r.ok)throw Error('route data');return r.json()})]).catch(e=>{document.getElementById("map-error").hidden=false;document.getElementById("map-error").textContent="Historical data could not load. Refresh the page to try again.";throw e});
 let current="all",selected=stations.find(s=>s.id==="royal"),modelsOn=true,tilted=false,showClosed=true,selectedRoutes=new Set(Object.keys(ROUTES)),map=null, mapReady=false, modelScene=null,modelGroups={}, train=null,journeyPlaying=false,journeyAnimation=0,markerMap={},routeSourcesReady=false;
-const historicMaps=await fetch('data/historical/manifest.json?v=9').then(r=>r.ok?r.json():null).then(doc=>Array.isArray(doc?.overlays)?doc.overlays.filter(o=>o.id&&o.bounds&&(o.file||Array.isArray(o.sheets)&&o.sheets.some(s=>s.file&&s.bounds))):[]).catch(()=>[]);
+const historicMaps=await fetch('data/historical/manifest.json?v=11').then(r=>r.ok?r.json():null).then(doc=>Array.isArray(doc?.overlays)?doc.overlays.filter(o=>o.id&&o.bounds&&(o.file||Array.isArray(o.sheets)&&o.sheets.some(s=>s.file&&s.bounds))):[]).catch(()=>[]);
 let preferScanOnly=true;
 let displayedBasemapId=null, archiveOnly=false, modelLayerFailed=false;
 let centerSheetKey;
@@ -160,7 +160,7 @@ function describeCenterSheet(overlay,sheets){
   panel.textContent="Map centre is outside scan coverage. Use the coverage button to return.";
   return;
  }
- const record=historicMaps.find(item=>item.file===sheet.file)||overlay;
+ const record=historicMaps.find(item=>item.file===(sheet.sourceRaster||sheet.file))||(sheet.scale?sheet:overlay);
  const rmse=record.georeferencing?.checkPointRmseM;
  const link=document.createElement("a");
  link.href=sheet.source||record.source;

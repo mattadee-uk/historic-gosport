@@ -429,10 +429,11 @@
         ]
       },
       "badge": "VICTORIAN OS",
-      "resolutionNote": "The six-inch overview covers the peninsula. Six first-edition 25-inch sheets supply finer detail locally. At zoom 17, visible tiles load directly from the full-resolution scans. Sheet joins and historical positions are approximate.",
+      "resolutionNote": "The six-inch overview uses a 2× interpolated display grid and a mild ink-contrast adjustment. An original-resolution Sheet 083 crop improves six-inch detail near Alverstoke. The six-inch survey has fewer features than the 25-inch sheets. The six-inch overview covers the peninsula. Six first-edition 25-inch sheets supply finer detail locally. At zoom 17, visible tiles load directly from the full-resolution scans. Sheet joins and historical positions are approximate.",
       "sheets": [
         {
-          "file": "os-gosport-peninsula-six-inch.jpg",
+          "file": "os-gosport-peninsula-six-inch-resampled.webp",
+          "sourceRaster": "os-gosport-peninsula-six-inch.jpg",
           "bounds": [
             [
               50.77,
@@ -447,6 +448,28 @@
           "title": "Victorian peninsula · six-inch OS",
           "credit": "Ordnance Survey, Hampshire sheets 074, 075, 082, 083. Public-domain facsimiles via British History Online and Wikimedia Commons. Modern control coordinates use OpenStreetMap and Historic England.",
           "attribution": "Ordnance Survey (public domain); modern control points © OpenStreetMap contributors"
+        },
+        {
+          "file": "os-hampshire-083-native-alverstoke.webp",
+          "title": "Hampshire Sheet 083 · original six-inch scan",
+          "edition": "OS first edition, Hampshire Sheet 083, catalogue range 1866–1889",
+          "source": "https://commons.wikimedia.org/wiki/File:Map_of_Hampshire_Sheet_083,_Ordnance_Survey,_1866-1889.jpg",
+          "credit": "Ordnance Survey, British History Online scan via Wikimedia Commons",
+          "license": "Public domain",
+          "scale": "1:10,560",
+          "bounds": [
+            [
+              50.78109683479722,
+              -1.177
+            ],
+            [
+              50.80116291935628,
+              -1.123
+            ]
+          ],
+          "minZoom": 15,
+          "minZoomCompact": 16,
+          "confidence": "Original six-inch detail. Registered to the overview using shared printed features. Held-out agreement was 0.24 overview pixels RMS. Absolute alignment inherits the overview uncertainty."
         },
         {
           "file": "os-gosport-harbour-victorian.jpg",
